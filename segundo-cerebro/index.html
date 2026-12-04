@@ -1,0 +1,1840 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segundo Cérebro by NASCO</title>
+<meta name="description" content="A IA que já sabe quem você é. Seus projetos, clientes e decisões ficam em arquivos seus, e a IA lê tudo antes de responder.">
+<meta property="og:title" content="Segundo Cérebro by NASCO">
+<meta property="og:description" content="A IA que já sabe quem você é. Seus projetos, clientes e decisões ficam em arquivos seus, e a IA lê tudo antes de responder.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04060a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>
+  // só com esta classe os estados iniciais do movimento valem; sem script, a página nasce no estado final
+  (function () {
+    var raiz = document.documentElement;
+    var reduzido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    raiz.classList.add(reduzido ? 'movimento-reduzido' : 'com-movimento');
+    setTimeout(function () {
+      if (!window.__movimentoPronto) raiz.classList.remove('com-movimento', 'movimento-reduzido');
+    }, 3000);
+  })();
+</script>
+</head>
+<body>
+
+<svg class="icones-do-editor" aria-hidden="true" width="0" height="0">
+  <symbol id="icone-arquivos" viewBox="0 0 24 24"><path d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7z"/><path d="M14 3v4h4"/><path d="M3 7v13.5A1.5 1.5 0 0 0 4.5 22H14" opacity=".55"/></symbol>
+  <symbol id="icone-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></symbol>
+  <symbol id="icone-ramo" viewBox="0 0 24 24"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="8" r="2.2"/><path d="M7 7.7v8.6"/><path d="M17 10.2c0 4-4 4.2-8.3 7"/></symbol>
+  <symbol id="icone-extensoes" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="14.2" y="3.2" width="6" height="6" rx="1" transform="rotate(12 17.2 6.2)"/></symbol>
+  <symbol id="icone-conversa" viewBox="0 0 24 24"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H11l-4.5 3.5v-3.5h-2a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></symbol>
+  <symbol id="icone-fechar" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3L3 9"/></symbol>
+  <symbol id="icone-seta" viewBox="0 0 10 10"><path d="M3.5 2l3 3-3 3"/></symbol>
+  <symbol id="icone-seta-aberta" viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></symbol>
+  <symbol id="icone-enviar" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></symbol>
+  <symbol id="icone-documento" viewBox="0 0 16 16"><path d="M4 1.8h5l3 3v9.4H4z"/><path d="M9 1.8v3h3M6 8.5h4M6 11h4"/></symbol>
+</svg>
+<a class="pular-para-o-conteudo" href="#conteudo">Pular para o conteúdo</a>
+<div class="grao-da-cena" aria-hidden="true"></div>
+
+<nav class="menu-suspenso" aria-label="Menu principal">
+  <a class="marca-do-menu" href="#topo">Nasco Company</a>
+  <ul class="itens-do-menu">
+    <li><a href="#o-que-e">O que é</a></li>
+    <li><a href="#usos">Usos</a></li>
+    <li><a href="#para-empresas">Para empresas</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#quem-somos">Quem somos</a></li>
+  </ul>
+  <a class="botao botao-claro botao-do-menu abrir-formulario-de-pedido" data-caminho="feito" href="https://wa.me/5573999369600?text=Oi!%20Vim%20pela%20p%C3%A1gina%20do%20Segundo%20C%C3%A9rebro.">Quero o meu</a>
+  <button class="botao-abrir-menu" type="button" aria-expanded="false" aria-controls="folha-do-menu" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="traco-de-cima" d="M5 9h14"/><path class="traco-de-baixo" d="M5 15h14"/></svg>
+  </button>
+</nav>
+<div class="veu-do-menu" hidden></div>
+<div class="folha-do-menu" id="folha-do-menu" hidden>
+  <a href="#o-que-e">O que é</a>
+  <a href="#usos">Usos</a>
+  <a href="#para-empresas">Para empresas</a>
+  <a href="#planos">Planos</a>
+  <a href="#quem-somos">Quem somos</a>
+</div>
+
+<main class="cena" id="topo">
+
+  <!-- 1. abertura: céu azul, eclipse no horizonte, grafo de notas e janela de editor -->
+  <header class="abertura" id="conteudo">
+    <div class="ceu-da-abertura" aria-hidden="true"></div>
+    <div class="palavra-gigante" aria-hidden="true">cérebro</div>
+    <div class="eclipse" aria-hidden="true"></div>
+    <div class="chao-da-abertura" aria-hidden="true"></div>
+    <div class="brilho-do-horizonte" aria-hidden="true"></div>
+    <div class="reflexo-do-sol" aria-hidden="true"></div>
+    <p class="nome-do-produto">Segundo Cérebro by NASCO</p>
+
+    <div class="conteudo miolo-da-abertura">
+      <div class="texto-da-abertura">
+        <h1 class="titulo-da-abertura">A IA que já sabe <b>quem você é.</b></h1>
+        <p class="apoio-da-abertura">O mesmo jeito de usar IA que os programadores usam todo dia, montado para quem nunca escreveu uma linha de código. Seus projetos, clientes e decisões ficam em arquivos seus, e a IA lê tudo antes de responder.</p>
+        <div class="acoes-da-abertura">
+          <a class="botao botao-claro abrir-formulario-de-pedido" data-caminho="feito" href="https://wa.me/5573999369600?text=Oi!%20Vim%20pela%20p%C3%A1gina%20do%20Segundo%20C%C3%A9rebro.">Quero o meu</a>
+          <a class="link-com-seta" href="#como-funciona">Ver como funciona
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+          </a>
+        </div>
+        <p class="linha-pequena-da-abertura">Funciona com Claude e ChatGPT. Os arquivos ficam no seu computador.</p>
+      </div>
+
+      <div class="peca-da-abertura">
+        <div class="grafo-da-abertura" aria-hidden="false">
+<!-- grafo:abertura -->
+<svg class="grafo-de-notas grafo-abertura" viewBox="0 0 800 700" role="img" aria-label="Grafo de notas: pontos ligados por linhas, agrupados em clientes, reuniões, decisões, estudos e pessoal. A nota da reunião de 12/11 está realçada e ligada à aba do arquivo aberto." preserveAspectRatio="xMidYMid meet">
+<g class="ligacoes-do-grafo">
+<line x1="71.1" y1="91.0" x2="71.1" y2="76.0"/>
+<line x1="71.1" y1="91.0" x2="85.2" y2="80.5"/>
+<line x1="71.1" y1="91.0" x2="38.3" y2="108.8"/>
+<line x1="71.1" y1="91.0" x2="57.8" y2="81.6"/>
+<line x1="117.9" y1="88.7" x2="85.2" y2="95.5"/>
+<line x1="117.9" y1="88.7" x2="680.0" y2="87.4"/>
+<line x1="10.7" y1="111.1" x2="38.3" y2="108.8"/>
+<line x1="87.0" y1="66.5" x2="98.4" y2="75.6"/>
+<line x1="71.1" y1="76.0" x2="85.2" y2="80.5"/>
+<line x1="71.1" y1="76.0" x2="57.8" y2="81.6"/>
+<line x1="94.1" y1="107.1" x2="99.0" y2="90.3"/>
+<line x1="94.1" y1="107.1" x2="85.2" y2="95.5"/>
+<line x1="94.1" y1="107.1" x2="771.9" y2="28.4"/>
+<line x1="99.0" y1="90.3" x2="85.2" y2="80.5"/>
+<line x1="99.0" y1="90.3" x2="85.2" y2="95.5"/>
+<line x1="85.2" y1="80.5" x2="85.2" y2="95.5"/>
+<line x1="85.2" y1="80.5" x2="498.1" y2="75.8"/>
+<line x1="38.3" y1="108.8" x2="57.8" y2="81.6"/>
+<line x1="275.6" y1="86.5" x2="290.1" y2="91.2"/>
+<line x1="275.6" y1="86.5" x2="288.3" y2="111.6"/>
+<line x1="275.6" y1="86.5" x2="311.7" y2="95.6"/>
+<line x1="275.6" y1="86.5" x2="319.4" y2="107.4"/>
+<line x1="275.6" y1="86.5" x2="278.0" y2="101.5"/>
+<line x1="275.6" y1="86.5" x2="299.3" y2="102.2"/>
+<line x1="275.6" y1="86.5" x2="285.0" y2="125.6"/>
+<line class="ligacao-realcada" x1="312.0" y1="118.0" x2="288.3" y2="111.6"/>
+<line class="ligacao-realcada" x1="312.0" y1="118.0" x2="285.0" y2="125.6"/>
+<line x1="307.0" y1="80.9" x2="330.1" y2="73.6"/>
+<line x1="307.0" y1="80.9" x2="293.6" y2="77.5"/>
+<line x1="290.1" y1="91.2" x2="299.3" y2="102.2"/>
+<line x1="290.1" y1="91.2" x2="293.6" y2="77.5"/>
+<line x1="230.2" y1="48.4" x2="237.3" y2="83.3"/>
+<line x1="230.2" y1="48.4" x2="262.9" y2="58.3"/>
+<line x1="230.2" y1="48.4" x2="684.6" y2="134.6"/>
+<line x1="288.3" y1="111.6" x2="285.0" y2="125.6"/>
+<line x1="237.3" y1="83.3" x2="263.2" y2="77.7"/>
+<line x1="311.7" y1="95.6" x2="299.3" y2="102.2"/>
+<line x1="330.1" y1="73.6" x2="380.5" y2="65.6"/>
+<line x1="330.1" y1="73.6" x2="322.8" y2="87.3"/>
+<line x1="380.5" y1="65.6" x2="346.6" y2="116.9"/>
+<line x1="332.9" y1="97.5" x2="333.0" y2="112.2"/>
+<line x1="332.9" y1="97.5" x2="346.6" y2="116.9"/>
+<line x1="332.9" y1="97.5" x2="319.4" y2="107.4"/>
+<line x1="332.9" y1="97.5" x2="322.8" y2="87.3"/>
+<line x1="262.9" y1="58.3" x2="263.2" y2="77.7"/>
+<line x1="333.0" y1="112.2" x2="346.6" y2="116.9"/>
+<line x1="333.0" y1="112.2" x2="319.4" y2="107.4"/>
+<line x1="263.2" y1="77.7" x2="278.0" y2="101.5"/>
+<line x1="278.0" y1="101.5" x2="264.7" y2="104.9"/>
+<line x1="498.1" y1="75.8" x2="496.7" y2="134.7"/>
+<line x1="498.1" y1="75.8" x2="489.0" y2="88.0"/>
+<line x1="498.1" y1="75.8" x2="512.6" y2="12.7"/>
+<line x1="498.1" y1="75.8" x2="489.0" y2="64.0"/>
+<line x1="498.1" y1="75.8" x2="511.6" y2="70.7"/>
+<line x1="498.1" y1="75.8" x2="511.3" y2="156.3"/>
+<line x1="496.7" y1="134.7" x2="510.8" y2="111.8"/>
+<line x1="496.7" y1="134.7" x2="511.3" y2="156.3"/>
+<line x1="496.7" y1="134.7" x2="499.6" y2="120.4"/>
+<line x1="540.3" y1="94.7" x2="548.3" y2="107.2"/>
+<line x1="540.3" y1="94.7" x2="696.5" y2="106.1"/>
+<line x1="450.6" y1="68.0" x2="414.3" y2="99.7"/>
+<line x1="450.6" y1="68.0" x2="461.6" y2="91.2"/>
+<line x1="450.6" y1="68.0" x2="450.4" y2="82.6"/>
+<line x1="450.6" y1="68.0" x2="791.4" y2="27.7"/>
+<line x1="489.0" y1="88.0" x2="489.0" y2="64.0"/>
+<line x1="489.0" y1="88.0" x2="680.0" y2="87.4"/>
+<line x1="525.4" y1="89.5" x2="511.0" y2="88.7"/>
+<line x1="525.4" y1="89.5" x2="791.4" y2="27.7"/>
+<line x1="483.2" y1="26.0" x2="476.9" y2="14.1"/>
+<line x1="541.0" y1="119.0" x2="548.3" y2="107.2"/>
+<line x1="541.0" y1="119.0" x2="529.8" y2="111.7"/>
+<line x1="594.8" y1="37.6" x2="653.6" y2="24.5"/>
+<line x1="594.8" y1="37.6" x2="559.7" y2="35.2"/>
+<line x1="500.7" y1="44.7" x2="514.3" y2="43.8"/>
+<line x1="514.3" y1="43.8" x2="512.6" y2="12.7"/>
+<line x1="514.3" y1="43.8" x2="559.7" y2="35.2"/>
+<line x1="512.6" y1="12.7" x2="476.9" y2="14.1"/>
+<line x1="653.6" y1="24.5" x2="559.7" y2="35.2"/>
+<line x1="414.3" y1="99.7" x2="450.4" y2="82.6"/>
+<line x1="461.6" y1="91.2" x2="450.4" y2="82.6"/>
+<line x1="510.8" y1="111.8" x2="499.6" y2="120.4"/>
+<line x1="511.3" y1="156.3" x2="499.6" y2="120.4"/>
+<line x1="681.5" y1="103.4" x2="668.0" y2="96.4"/>
+<line x1="681.5" y1="103.4" x2="645.8" y2="51.2"/>
+<line x1="681.5" y1="103.4" x2="680.0" y2="87.4"/>
+<line x1="681.5" y1="103.4" x2="656.9" y2="105.8"/>
+<line x1="681.5" y1="103.4" x2="669.6" y2="111.2"/>
+<line x1="681.5" y1="103.4" x2="712.6" y2="105.8"/>
+<line x1="668.0" y1="96.4" x2="680.0" y2="87.4"/>
+<line x1="668.0" y1="96.4" x2="656.9" y2="105.8"/>
+<line x1="668.0" y1="96.4" x2="653.0" y2="91.7"/>
+<line x1="684.6" y1="134.6" x2="677.2" y2="122.2"/>
+<line x1="684.6" y1="134.6" x2="693.1" y2="122.9"/>
+<line x1="645.8" y1="51.2" x2="638.3" y2="98.6"/>
+<line x1="645.8" y1="51.2" x2="653.0" y2="91.7"/>
+<line x1="700.8" y1="81.2" x2="680.0" y2="87.4"/>
+<line x1="700.8" y1="81.2" x2="696.5" y2="106.1"/>
+<line x1="710.4" y1="119.7" x2="712.6" y2="105.8"/>
+<line x1="710.4" y1="119.7" x2="693.1" y2="122.9"/>
+<line x1="644.6" y1="111.8" x2="657.7" y2="119.9"/>
+<line x1="677.2" y1="122.2" x2="657.7" y2="119.9"/>
+<line x1="696.5" y1="106.1" x2="712.6" y2="105.8"/>
+<line x1="696.5" y1="106.1" x2="693.1" y2="122.9"/>
+<line x1="631.6" y1="110.8" x2="638.3" y2="98.6"/>
+<line x1="656.9" y1="105.8" x2="653.0" y2="91.7"/>
+<line x1="776.0" y1="42.0" x2="784.5" y2="59.0"/>
+<line x1="757.9" y1="25.7" x2="768.7" y2="10.7"/>
+<line x1="757.9" y1="25.7" x2="771.9" y2="28.4"/>
+<line x1="781.5" y1="17.2" x2="791.4" y2="27.7"/>
+<line x1="781.5" y1="17.2" x2="768.7" y2="10.7"/>
+<line x1="781.5" y1="17.2" x2="771.9" y2="28.4"/>
+<line x1="768.7" y1="10.7" x2="771.9" y2="28.4"/>
+<line class="ligacao-ate-a-janela" x1="312.0" y1="118.0" x2="312.0" y2="186.0"/>
+</g>
+<g class="notas-do-grafo">
+<circle class="nota" cx="71.1" cy="91.0" r="3.4"/>
+<circle class="nota" cx="117.9" cy="88.7" r="2.9"/>
+<circle class="nota" cx="10.7" cy="111.1" r="2.5"/>
+<circle class="nota" cx="87.0" cy="66.5" r="2.5"/>
+<circle class="nota" cx="71.1" cy="76.0" r="3.2"/>
+<circle class="nota" cx="94.1" cy="107.1" r="3.2"/>
+<circle class="nota" cx="98.4" cy="75.6" r="2.5"/>
+<circle class="nota" cx="99.0" cy="90.3" r="3.2"/>
+<circle class="nota" cx="85.2" cy="80.5" r="3.6"/>
+<circle class="nota" cx="85.2" cy="95.5" r="3.4"/>
+<circle class="nota" cx="38.3" cy="108.8" r="3.2"/>
+<circle class="nota" cx="57.8" cy="81.6" r="3.2"/>
+<circle class="nota-grande" cx="275.6" cy="86.5" r="4.0"/>
+<circle class="nota" cx="307.0" cy="80.9" r="2.9"/>
+<circle class="nota" cx="290.1" cy="91.2" r="3.2"/>
+<circle class="nota" cx="230.2" cy="48.4" r="3.2"/>
+<circle class="nota" cx="288.3" cy="111.6" r="3.2"/>
+<circle class="nota" cx="237.3" cy="83.3" r="2.9"/>
+<circle class="nota" cx="311.7" cy="95.6" r="2.9"/>
+<circle class="nota" cx="330.1" cy="73.6" r="3.2"/>
+<circle class="nota" cx="380.5" cy="65.6" r="2.9"/>
+<circle class="nota" cx="332.9" cy="97.5" r="3.4"/>
+<circle class="nota" cx="262.9" cy="58.3" r="2.9"/>
+<circle class="nota" cx="333.0" cy="112.2" r="3.2"/>
+<circle class="nota" cx="346.6" cy="116.9" r="3.2"/>
+<circle class="nota" cx="263.2" cy="77.7" r="3.2"/>
+<circle class="nota" cx="319.4" cy="107.4" r="3.2"/>
+<circle class="nota" cx="278.0" cy="101.5" r="3.2"/>
+<circle class="nota" cx="322.8" cy="87.3" r="2.9"/>
+<circle class="nota" cx="264.7" cy="104.9" r="2.5"/>
+<circle class="nota" cx="299.3" cy="102.2" r="3.2"/>
+<circle class="nota" cx="285.0" cy="125.6" r="3.2"/>
+<circle class="nota" cx="293.6" cy="77.5" r="2.9"/>
+<circle class="nota-grande" cx="498.1" cy="75.8" r="4.0"/>
+<circle class="nota" cx="496.7" cy="134.7" r="3.4"/>
+<circle class="nota" cx="540.3" cy="94.7" r="2.9"/>
+<circle class="nota" cx="450.6" cy="68.0" r="3.4"/>
+<circle class="nota" cx="489.0" cy="88.0" r="3.2"/>
+<circle class="nota" cx="525.4" cy="89.5" r="2.9"/>
+<circle class="nota" cx="483.2" cy="26.0" r="2.5"/>
+<circle class="nota" cx="541.0" cy="119.0" r="2.9"/>
+<circle class="nota" cx="594.8" cy="37.6" r="2.9"/>
+<circle class="nota" cx="500.7" cy="44.7" r="2.5"/>
+<circle class="nota" cx="514.3" cy="43.8" r="3.2"/>
+<circle class="nota" cx="512.6" cy="12.7" r="3.2"/>
+<circle class="nota" cx="548.3" cy="107.2" r="2.9"/>
+<circle class="nota" cx="653.6" cy="24.5" r="2.9"/>
+<circle class="nota" cx="529.8" cy="111.7" r="2.5"/>
+<circle class="nota" cx="489.0" cy="64.0" r="2.9"/>
+<circle class="nota" cx="559.7" cy="35.2" r="3.2"/>
+<circle class="nota" cx="414.3" cy="99.7" r="2.9"/>
+<circle class="nota" cx="461.6" cy="91.2" r="2.9"/>
+<circle class="nota" cx="476.9" cy="14.1" r="2.9"/>
+<circle class="nota" cx="510.8" cy="111.8" r="2.9"/>
+<circle class="nota" cx="511.6" cy="70.7" r="2.5"/>
+<circle class="nota" cx="511.3" cy="156.3" r="3.2"/>
+<circle class="nota" cx="511.0" cy="88.7" r="2.5"/>
+<circle class="nota" cx="450.4" cy="82.6" r="3.2"/>
+<circle class="nota" cx="499.6" cy="120.4" r="3.2"/>
+<circle class="nota-grande" cx="681.5" cy="103.4" r="3.8"/>
+<circle class="nota" cx="668.0" cy="96.4" r="3.4"/>
+<circle class="nota" cx="684.6" cy="134.6" r="3.2"/>
+<circle class="nota" cx="645.8" cy="51.2" r="3.2"/>
+<circle class="nota" cx="700.8" cy="81.2" r="2.9"/>
+<circle class="nota" cx="680.0" cy="87.4" r="3.6"/>
+<circle class="nota" cx="710.4" cy="119.7" r="2.9"/>
+<circle class="nota" cx="644.6" cy="111.8" r="2.5"/>
+<circle class="nota" cx="677.2" cy="122.2" r="2.9"/>
+<circle class="nota" cx="696.5" cy="106.1" r="3.4"/>
+<circle class="nota" cx="657.7" cy="119.9" r="2.9"/>
+<circle class="nota" cx="631.6" cy="110.8" r="2.5"/>
+<circle class="nota" cx="638.3" cy="98.6" r="2.9"/>
+<circle class="nota" cx="656.9" cy="105.8" r="3.2"/>
+<circle class="nota" cx="669.6" cy="111.2" r="2.5"/>
+<circle class="nota" cx="712.6" cy="105.8" r="3.2"/>
+<circle class="nota" cx="653.0" cy="91.7" r="3.2"/>
+<circle class="nota" cx="693.1" cy="122.9" r="3.2"/>
+<circle class="nota" cx="776.0" cy="42.0" r="2.5"/>
+<circle class="nota" cx="784.5" cy="59.0" r="2.5"/>
+<circle class="nota" cx="757.9" cy="25.7" r="2.9"/>
+<circle class="nota" cx="781.5" cy="17.2" r="3.2"/>
+<circle class="nota" cx="791.4" cy="27.7" r="3.2"/>
+<circle class="nota" cx="768.7" cy="10.7" r="3.2"/>
+<circle class="nota" cx="771.9" cy="28.4" r="3.4"/>
+</g>
+<text class="rotulo-do-grafo" x="71" y="128" text-anchor="middle">decisoes/</text>
+<text class="rotulo-do-grafo" x="475" y="53" text-anchor="end">clientes/</text>
+<text class="rotulo-do-grafo" x="726" y="108" text-anchor="start">estudos/</text>
+<text class="rotulo-do-grafo" x="753" y="71" text-anchor="end">pessoal/</text>
+<circle class="anel-da-nota-realcada" cx="312.0" cy="118.0" r="11"/>
+<circle class="nota-realcada" cx="312.0" cy="118.0" r="4.6"/>
+<text class="rotulo-da-nota-realcada" x="286" y="150" text-anchor="end">2026-11-12-reforma.md</text>
+</svg>
+<!-- /grafo:abertura -->
+        </div>
+        <div class="grafo-da-abertura-celular">
+<!-- grafo:abertura-celular -->
+<svg class="grafo-de-notas grafo-abertura-celular" viewBox="0 0 358 44" role="img" aria-label="Dois grupos de notas e, no meio, a nota da reunião de 12/11 realçada, ligada à janela abaixo." preserveAspectRatio="xMidYMid meet">
+<g class="ligacoes-do-grafo">
+<line x1="54.6" y1="23.9" x2="65.8" y2="15.1"/>
+<line x1="54.6" y1="23.9" x2="54.5" y2="10.7"/>
+<line x1="26.3" y1="29.3" x2="34.7" y2="21.0"/>
+<line x1="26.3" y1="29.3" x2="43.3" y2="29.0"/>
+<line x1="65.8" y1="15.1" x2="64.7" y2="30.6"/>
+<line x1="65.8" y1="15.1" x2="54.5" y2="10.7"/>
+<line x1="34.7" y1="21.0" x2="43.3" y2="29.0"/>
+<line x1="64.7" y1="30.6" x2="73.8" y2="23.6"/>
+<line x1="308.0" y1="16.2" x2="297.7" y2="8.0"/>
+<line x1="308.0" y1="16.2" x2="297.6" y2="33.4"/>
+<line x1="308.0" y1="16.2" x2="285.6" y2="8.4"/>
+<line x1="308.0" y1="16.2" x2="284.8" y2="25.9"/>
+<line x1="308.0" y1="16.2" x2="296.0" y2="21.3"/>
+<line x1="308.0" y1="16.2" x2="308.6" y2="29.0"/>
+<line x1="297.7" y1="8.0" x2="285.6" y2="8.4"/>
+<line x1="277.7" y1="17.0" x2="285.6" y2="8.4"/>
+<line x1="297.6" y1="33.4" x2="296.0" y2="21.3"/>
+<line x1="284.8" y1="25.9" x2="296.0" y2="21.3"/>
+<line class="ligacao-realcada" x1="73.8" y1="23.6" x2="179.0" y2="16.0"/>
+<line class="ligacao-realcada" x1="277.7" y1="17.0" x2="179.0" y2="16.0"/>
+<line class="ligacao-ate-a-janela" x1="179.0" y1="16.0" x2="179.0" y2="44.0"/>
+</g>
+<g class="notas-do-grafo">
+<circle class="nota" cx="54.6" cy="23.9" r="2.9"/>
+<circle class="nota" cx="26.3" cy="29.3" r="2.9"/>
+<circle class="nota" cx="65.8" cy="15.1" r="3.2"/>
+<circle class="nota" cx="34.7" cy="21.0" r="2.9"/>
+<circle class="nota" cx="64.7" cy="30.6" r="2.9"/>
+<circle class="nota" cx="73.8" cy="23.6" r="2.5"/>
+<circle class="nota" cx="54.5" cy="10.7" r="2.9"/>
+<circle class="nota" cx="43.3" cy="29.0" r="2.9"/>
+<circle class="nota-grande" cx="308.0" cy="16.2" r="3.8"/>
+<circle class="nota" cx="297.7" cy="8.0" r="2.9"/>
+<circle class="nota" cx="277.7" cy="17.0" r="2.5"/>
+<circle class="nota" cx="297.6" cy="33.4" r="2.9"/>
+<circle class="nota" cx="285.6" cy="8.4" r="3.2"/>
+<circle class="nota" cx="284.8" cy="25.9" r="2.9"/>
+<circle class="nota" cx="296.0" cy="21.3" r="3.2"/>
+<circle class="nota" cx="308.6" cy="29.0" r="2.5"/>
+</g>
+<circle class="anel-da-nota-realcada" cx="179.0" cy="16.0" r="11"/>
+<circle class="nota-realcada" cx="179.0" cy="16.0" r="4.6"/>
+</svg>
+<!-- /grafo:abertura-celular -->
+        </div>
+
+        <figure class="janela-do-editor janela-da-abertura" aria-label="Exemplo ilustrativo: a pasta meu-cerebro aberta no editor, com a nota da reunião e a conversa com a IA">
+          <div class="barra-de-titulo">
+            <span class="tres-pontos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nome-da-pasta">meu-cerebro</span>
+            <span class="etiqueta">exemplo ilustrativo</span>
+          </div>
+          <div class="corpo-do-editor">
+            <div class="barra-de-atividades" aria-hidden="true"><span class="atividade atividade-ativa"><svg class="icone" aria-hidden="true"><use href="#icone-arquivos"/></svg></span><span class="atividade"><svg class="icone" aria-hidden="true"><use href="#icone-busca"/></svg></span><span class="atividade"><svg class="icone" aria-hidden="true"><use href="#icone-ramo"/></svg></span><span class="atividade"><svg class="icone" aria-hidden="true"><use href="#icone-extensoes"/></svg></span><span class="atividade"><svg class="icone" aria-hidden="true"><use href="#icone-conversa"/></svg></span></div>
+            <nav class="arvore-de-pastas" aria-label="Pastas do cérebro">
+              <p class="cabecalho-da-arvore">EXPLORADOR</p>
+              <p class="pasta-raiz"><svg class="seta-da-pasta" aria-hidden="true"><use href="#icone-seta-aberta"/></svg>MEU-CEREBRO</p>
+              <ul>
+                <li class="pasta"><svg class="seta-da-pasta" aria-hidden="true"><use href="#icone-seta"/></svg>clientes</li>
+                <li class="pasta pasta-aberta"><svg class="seta-da-pasta" aria-hidden="true"><use href="#icone-seta-aberta"/></svg>reunioes</li>
+                <li class="arquivo">2026-10-29-visita.md</li>
+                <li class="arquivo">2026-11-05-orcamento.md</li>
+                <li class="arquivo arquivo-selecionado">2026-11-12-reforma.md</li>
+                <li class="pasta"><svg class="seta-da-pasta" aria-hidden="true"><use href="#icone-seta"/></svg>decisoes</li>
+                <li class="pasta"><svg class="seta-da-pasta" aria-hidden="true"><use href="#icone-seta"/></svg>estudos</li>
+                <li class="pasta"><svg class="seta-da-pasta" aria-hidden="true"><use href="#icone-seta"/></svg>pessoal</li>
+              </ul>
+            </nav>
+            <div class="arquivo-aberto">
+              <div class="abas-do-editor">
+                <span class="aba aba-ativa"><svg class="icone-da-aba" aria-hidden="true"><use href="#icone-documento"/></svg>2026-11-12-reforma.md<svg class="fechar-aba" aria-hidden="true"><use href="#icone-fechar"/></svg></span>
+                <span class="aba aba-alterada"><svg class="icone-da-aba" aria-hidden="true"><use href="#icone-documento"/></svg>ata.md<i class="ponto-alterado" aria-label="alterado"></i></span>
+              </div>
+              <div class="trilha-de-caminho">reunioes<svg class="separador-da-trilha" aria-hidden="true"><use href="#icone-seta"/></svg>2026-11-12-reforma.md</div>
+              <div class="texto-do-arquivo">
+                <ol class="linhas-do-arquivo">
+<li data-n="1"><span class="marca-md">---</span></li>
+<li data-n="2"><span class="chave-md">data:</span> 2026-11-12</li>
+<li data-n="3"><span class="chave-md">cliente:</span> reforma</li>
+<li data-n="4"><span class="marca-md">---</span></li>
+<li data-n="5"><span class="titulo-md"># Reunião com o cliente</span></li>
+<li data-n="6"></li>
+<li data-n="7"><span class="titulo-md">## Combinado</span></li>
+<li data-n="8" class="linha-usada">- Projeto executivo até 05/12</li>
+<li data-n="9" class="linha-usada">- Duas revisões incluídas</li>
+<li data-n="10" class="linha-usada">- Pagamento em 3 parcelas</li>
+<li data-n="11"></li>
+<li data-n="12"><span class="titulo-md">## Próximos passos</span></li>
+<li data-n="13">- Enviar a planta revisada</li>
+</ol>
+                <div class="mini-mapa" aria-hidden="true"><i class="" style="width:30%"></i><i class="" style="width:70%"></i><i class="" style="width:62%"></i><i class="" style="width:30%"></i><i class="" style="width:80%"></i><i class="" style="width:0%"></i><i class="" style="width:50%"></i><i class="barra-usada" style="width:88%"></i><i class="barra-usada" style="width:76%"></i><i class="barra-usada" style="width:82%"></i><i class="" style="width:0%"></i><i class="" style="width:60%"></i><i class="" style="width:74%"></i></div>
+              </div>
+            </div>
+            <div class="painel-da-conversa">
+              <div class="cabecalho-da-conversa"><span>CONVERSA</span><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-conversa"/></svg></div>
+              <div class="mensagens-da-conversa">
+                <p class="balao-da-pergunta">O que ficou combinado com o cliente da reforma na última reunião?</p>
+                <p class="resposta-da-ia">Na reunião de 12/11 ficou combinado: projeto executivo até 05/12, duas revisões incluídas e pagamento em 3 parcelas.</p>
+                <p class="fonte-da-resposta">
+                  <svg class="icone" aria-hidden="true"><use href="#icone-documento"/></svg>
+                  <span><em>Fonte:</em> <span class="nome-do-arquivo">reunioes/2026-11-12-reforma.md</span></span>
+                </p>
+              </div>
+              <div class="campo-da-conversa" aria-hidden="true"><span>Escreva uma mensagem</span><svg class="icone" aria-hidden="true"><use href="#icone-enviar"/></svg></div>
+            </div>
+          </div>
+          <div class="barra-de-status" aria-hidden="true">
+            <span class="ramo-do-status"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-ramo"/></svg>main</span>
+            <span class="itens-do-status"><span>Ln 8, Col 1</span><span>UTF-8</span><span>Markdown</span></span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <div class="noite">
+
+    <!-- 2. a dor -->
+    <section class="secao secao-da-dor" id="a-dor" aria-labelledby="titulo-da-dor">
+      <div class="conteudo grade-da-dor">
+        <div class="texto-da-dor">
+          <h2 class="titulo-de-secao" id="titulo-da-dor">Você já explicou isso para a IA. <b>Mais de uma vez.</b></h2>
+          <p class="texto-de-secao">Na segunda você explicou tudo. Na terça era outra conversa, e ela não sabia de nada.</p>
+          <ul class="linhas-da-dor">
+            <li>Você cola o mesmo contexto toda vez.</li>
+            <li>A ideia boa fica num áudio perdido.</li>
+            <li>O que foi decidido fica na cabeça, e parte se perde até a semana seguinte.</li>
+          </ul>
+        </div>
+        <figure class="chat-que-esquece" aria-label="Exemplo ilustrativo: a mesma explicação colada três vezes num chat comum, na segunda, na terça e na quarta">
+          <span class="etiqueta">exemplo ilustrativo</span>
+          <div class="dia-do-chat"><span>segunda</span></div>
+          <p class="balao-repetido">Eu trabalho com projetos de reforma. O cliente atual quer o executivo até 05/12, com duas revisões. Escrevo de um jeito direto.</p>
+          <div class="dia-do-chat"><span>terça</span></div>
+          <p class="balao-repetido">Eu trabalho com projetos de reforma. O cliente atual quer o executivo até 05/12, com duas revisões. Escrevo de um jeito direto.</p>
+          <div class="dia-do-chat"><span>quarta</span></div>
+          <p class="balao-repetido">Eu trabalho com projetos de reforma. O cliente atual quer o executivo até 05/12, com duas revisões. Escrevo de um jeito direto.</p>
+        </figure>
+      </div>
+      <div class="conteudo">
+        <p class="fecho-da-dor">O chat esquece. <b>O cérebro lembra.</b></p>
+      </div>
+    </section>
+
+    <!-- 3. o jeito raiz -->
+    <section class="secao" id="o-que-e" aria-labelledby="titulo-do-jeito-raiz">
+      <div class="conteudo">
+        <div class="grade-do-jeito-raiz">
+          <h2 class="titulo-de-secao" id="titulo-do-jeito-raiz">O jeito raiz de usar IA. <b>Sem a parte difícil.</b></h2>
+          <div class="texto-do-jeito-raiz">
+            <p>Aplicativo bonito de IA tem aos montes. Você testa, acha lindo e em uma semana está de volta ao chat.</p>
+            <p>O Segundo Cérebro segue outro caminho: o método que os programadores usam todo dia. Uma pasta com arquivos de texto, um editor e uma IA que lê e escreve ali dentro.</p>
+            <p>A parte difícil já vem resolvida. Você conversa em português e ela faz o resto.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="conteudo faixa-do-grafo">
+        <figure class="figura-do-grafo-grande">
+<!-- grafo:jeito-raiz -->
+<svg class="grafo-de-notas grafo-jeito-raiz" viewBox="0 0 1000 560" role="img" aria-label="Grafo de notas com cinco áreas: clientes, reuniões, decisões, estudos e pessoal. Grupos de densidade diferente, notas maiores onde há mais ligações. A nota da reunião de 12/11 está realçada." preserveAspectRatio="xMidYMid meet">
+<g class="ligacoes-do-grafo">
+<line class="tom-0" x1="146.9" y1="288.6" x2="112.8" y2="248.0"/>
+<line class="tom-0" x1="146.9" y1="288.6" x2="182.8" y2="280.8"/>
+<line class="tom-0" x1="146.9" y1="288.6" x2="152.7" y2="273.3"/>
+<line class="tom-0" x1="146.9" y1="288.6" x2="231.4" y2="277.3"/>
+<line class="tom-0" x1="146.9" y1="288.6" x2="198.8" y2="211.4"/>
+<line class="tom-0" x1="146.9" y1="288.6" x2="101.5" y2="290.9"/>
+<line x1="146.9" y1="288.6" x2="430.5" y2="415.9"/>
+<line x1="146.9" y1="288.6" x2="489.1" y2="149.7"/>
+<line x1="146.9" y1="288.6" x2="841.2" y2="296.8"/>
+<line class="tom-0" x1="112.8" y1="248.0" x2="99.1" y2="257.1"/>
+<line class="tom-0" x1="112.8" y1="248.0" x2="69.2" y2="221.7"/>
+<line class="tom-0" x1="112.8" y1="248.0" x2="258.9" y2="297.8"/>
+<line class="tom-0" x1="112.8" y1="248.0" x2="104.2" y2="380.2"/>
+<line class="tom-0" x1="112.8" y1="248.0" x2="45.9" y2="312.7"/>
+<line class="tom-0" x1="112.8" y1="248.0" x2="250.5" y2="276.1"/>
+<line class="tom-0" x1="112.8" y1="248.0" x2="123.7" y2="235.9"/>
+<line x1="112.8" y1="248.0" x2="430.5" y2="415.9"/>
+<line class="tom-0" x1="150.6" y1="360.6" x2="96.3" y2="337.0"/>
+<line class="tom-0" x1="150.6" y1="360.6" x2="104.2" y2="380.2"/>
+<line class="tom-0" x1="197.9" y1="322.8" x2="182.8" y2="280.8"/>
+<line class="tom-0" x1="197.9" y1="322.8" x2="167.9" y2="302.7"/>
+<line class="tom-0" x1="78.9" y1="282.3" x2="86.5" y2="296.0"/>
+<line class="tom-0" x1="78.9" y1="282.3" x2="101.5" y2="290.9"/>
+<line class="tom-0" x1="78.9" y1="282.3" x2="48.2" y2="279.6"/>
+<line x1="78.9" y1="282.3" x2="883.9" y2="84.1"/>
+<line class="tom-0" x1="113.8" y1="280.6" x2="140.5" y2="264.0"/>
+<line class="tom-0" x1="113.8" y1="280.6" x2="128.0" y2="290.9"/>
+<line class="tom-0" x1="113.8" y1="280.6" x2="123.4" y2="268.5"/>
+<line class="tom-0" x1="113.8" y1="280.6" x2="134.6" y2="278.2"/>
+<line x1="113.8" y1="280.6" x2="869.9" y2="90.4"/>
+<line class="tom-0" x1="167.6" y1="162.5" x2="153.8" y2="173.6"/>
+<line class="tom-0" x1="167.6" y1="162.5" x2="198.8" y2="211.4"/>
+<line class="tom-0" x1="128.3" y1="254.0" x2="99.1" y2="257.1"/>
+<line class="tom-0" x1="128.3" y1="254.0" x2="144.9" y2="249.4"/>
+<line class="tom-0" x1="128.3" y1="254.0" x2="140.5" y2="264.0"/>
+<line class="tom-0" x1="128.3" y1="254.0" x2="123.7" y2="235.9"/>
+<line class="tom-0" x1="48.3" y1="192.6" x2="69.2" y2="221.7"/>
+<line x1="48.3" y1="192.6" x2="50.3" y2="93.0"/>
+<line x1="48.3" y1="192.6" x2="69.3" y2="83.7"/>
+<line class="tom-0" x1="99.1" y1="257.1" x2="68.5" y2="237.2"/>
+<line class="tom-0" x1="182.8" y1="280.8" x2="167.5" y2="282.0"/>
+<line class="tom-0" x1="182.8" y1="280.8" x2="167.9" y2="302.7"/>
+<line class="tom-0" x1="69.2" y1="221.7" x2="68.5" y2="237.2"/>
+<line class="tom-0" x1="96.3" y1="337.0" x2="104.2" y2="380.2"/>
+<line class="tom-0" x1="96.3" y1="337.0" x2="101.4" y2="310.0"/>
+<line x1="96.3" y1="337.0" x2="80.0" y2="331.5"/>
+<line class="tom-0" x1="152.7" y1="273.3" x2="157.1" y2="258.9"/>
+<line class="tom-0" x1="258.9" y1="297.8" x2="292.6" y2="230.7"/>
+<line class="tom-0" x1="258.9" y1="297.8" x2="250.5" y2="276.1"/>
+<line class="tom-0" x1="292.6" y1="230.7" x2="250.5" y2="276.1"/>
+<line class="tom-0" x1="144.9" y1="249.4" x2="157.1" y2="258.9"/>
+<line class="tom-0" x1="140.5" y1="264.0" x2="123.4" y2="268.5"/>
+<line class="tom-0" x1="140.5" y1="264.0" x2="134.6" y2="278.2"/>
+<line class="tom-0" x1="231.4" y1="277.3" x2="250.5" y2="276.1"/>
+<line x1="104.2" y1="380.2" x2="29.6" y2="490.2"/>
+<line x1="104.2" y1="380.2" x2="79.5" y2="433.8"/>
+<line class="tom-0" x1="167.5" y1="282.0" x2="167.9" y2="302.7"/>
+<line class="tom-0" x1="198.8" y1="211.4" x2="200.7" y2="258.8"/>
+<line class="tom-0" x1="198.8" y1="211.4" x2="197.6" y2="241.4"/>
+<line class="tom-0" x1="200.7" y1="258.8" x2="197.6" y2="241.4"/>
+<line class="tom-0" x1="200.7" y1="258.8" x2="216.4" y2="263.9"/>
+<line class="tom-0" x1="197.6" y1="241.4" x2="216.4" y2="263.9"/>
+<line class="tom-0" x1="45.9" y1="312.7" x2="30.1" y2="316.8"/>
+<line class="tom-0" x1="86.5" y1="296.0" x2="101.4" y2="310.0"/>
+<line class="tom-0" x1="86.5" y1="296.0" x2="101.5" y2="290.9"/>
+<line class="tom-0" x1="101.4" y1="310.0" x2="101.5" y2="290.9"/>
+<line class="tom-1" x1="414.5" y1="410.9" x2="387.3" y2="365.1"/>
+<line class="tom-1" x1="414.5" y1="410.9" x2="430.5" y2="415.9"/>
+<line class="tom-1" x1="414.5" y1="410.9" x2="401.7" y2="420.3"/>
+<line class="tom-1" x1="414.5" y1="410.9" x2="373.8" y2="401.8"/>
+<line class="tom-1" x1="414.5" y1="410.9" x2="365.8" y2="430.3"/>
+<line class="tom-1" x1="414.5" y1="410.9" x2="438.1" y2="391.2"/>
+<line class="tom-1" x1="414.5" y1="410.9" x2="425.5" y2="399.4"/>
+<line class="tom-1" x1="387.3" y1="365.1" x2="419.1" y2="314.7"/>
+<line class="tom-1" x1="387.3" y1="365.1" x2="515.7" y2="378.3"/>
+<line class="tom-1" x1="387.3" y1="365.1" x2="397.1" y2="377.5"/>
+<line class="tom-1" x1="387.3" y1="365.1" x2="412.1" y2="392.0"/>
+<line class="tom-1" x1="552.9" y1="276.7" x2="515.7" y2="378.3"/>
+<line class="tom-1" x1="515.7" y1="378.3" x2="536.5" y2="391.4"/>
+<line class="tom-1" x1="452.5" y1="385.6" x2="457.8" y2="409.9"/>
+<line class="tom-1" x1="452.5" y1="385.6" x2="438.1" y2="391.2"/>
+<line class="ligacao-realcada" x1="452.5" y1="385.6" x2="468.4" y2="376.9"/>
+<line class="tom-1" x1="397.1" y1="377.5" x2="412.1" y2="392.0"/>
+<line class="tom-1" x1="397.1" y1="377.5" x2="412.2" y2="376.2"/>
+<line class="tom-1" x1="425.0" y1="383.7" x2="438.1" y2="391.2"/>
+<line class="tom-1" x1="425.0" y1="383.7" x2="425.5" y2="399.4"/>
+<line class="tom-1" x1="412.1" y1="392.0" x2="412.2" y2="376.2"/>
+<line class="tom-1" x1="412.1" y1="392.0" x2="397.3" y2="393.9"/>
+<line class="tom-1" x1="320.0" y1="383.4" x2="369.1" y2="371.2"/>
+<line class="tom-1" x1="320.0" y1="383.4" x2="376.7" y2="386.7"/>
+<line class="tom-1" x1="522.4" y1="430.7" x2="508.3" y2="426.1"/>
+<line class="tom-1" x1="522.4" y1="430.7" x2="536.5" y2="391.4"/>
+<line class="tom-1" x1="401.7" y1="420.3" x2="391.4" y2="409.7"/>
+<line class="tom-1" x1="391.4" y1="409.7" x2="365.8" y2="430.3"/>
+<line class="tom-1" x1="373.8" y1="401.8" x2="365.8" y2="430.3"/>
+<line class="tom-1" x1="373.8" y1="401.8" x2="376.7" y2="386.7"/>
+<line class="tom-1" x1="365.8" y1="430.3" x2="371.5" y2="480.5"/>
+<line class="tom-1" x1="457.8" y1="409.9" x2="454.7" y2="447.8"/>
+<line class="ligacao-realcada" x1="457.8" y1="409.9" x2="468.4" y2="376.9"/>
+<line class="tom-1" x1="508.3" y1="426.1" x2="536.5" y2="391.4"/>
+<line class="tom-1" x1="369.1" y1="371.2" x2="376.7" y2="386.7"/>
+<line class="tom-2" x1="506.3" y1="132.6" x2="489.1" y2="149.7"/>
+<line class="tom-2" x1="506.3" y1="132.6" x2="495.3" y2="120.2"/>
+<line class="tom-2" x1="506.3" y1="132.6" x2="543.6" y2="113.0"/>
+<line class="tom-2" x1="506.3" y1="132.6" x2="523.0" y2="129.2"/>
+<line class="tom-2" x1="506.3" y1="132.6" x2="504.6" y2="148.5"/>
+<line class="tom-2" x1="528.3" y1="164.5" x2="527.4" y2="178.9"/>
+<line class="tom-2" x1="527.4" y1="178.9" x2="504.6" y2="148.5"/>
+<line class="tom-2" x1="489.1" y1="149.7" x2="504.6" y2="148.5"/>
+<line class="tom-2" x1="607.1" y1="68.7" x2="543.6" y2="113.0"/>
+<line class="tom-2" x1="490.1" y1="134.4" x2="479.1" y2="121.1"/>
+<line class="tom-2" x1="490.1" y1="134.4" x2="495.3" y2="120.2"/>
+<line class="tom-2" x1="490.1" y1="134.4" x2="475.2" y2="138.2"/>
+<line class="tom-2" x1="463.4" y1="128.3" x2="479.1" y2="121.1"/>
+<line class="tom-2" x1="463.4" y1="128.3" x2="475.2" y2="138.2"/>
+<line class="tom-2" x1="463.4" y1="128.3" x2="470.8" y2="154.2"/>
+<line class="tom-2" x1="475.4" y1="99.1" x2="479.1" y2="121.1"/>
+<line class="tom-2" x1="475.4" y1="99.1" x2="426.6" y2="80.1"/>
+<line x1="475.4" y1="99.1" x2="477.5" y2="44.3"/>
+<line class="tom-2" x1="386.1" y1="109.6" x2="341.1" y2="67.0"/>
+<line class="tom-2" x1="386.1" y1="109.6" x2="426.6" y2="80.1"/>
+<line class="tom-2" x1="543.6" y1="113.0" x2="523.0" y2="129.2"/>
+<line class="tom-2" x1="475.2" y1="138.2" x2="470.8" y2="154.2"/>
+<line class="tom-3" x1="779.2" y1="335.2" x2="737.9" y2="330.1"/>
+<line class="tom-3" x1="779.2" y1="335.2" x2="678.3" y2="282.5"/>
+<line class="tom-3" x1="779.2" y1="335.2" x2="841.2" y2="296.8"/>
+<line class="tom-3" x1="779.2" y1="335.2" x2="779.7" y2="356.4"/>
+<line class="tom-3" x1="779.2" y1="335.2" x2="770.9" y2="306.1"/>
+<line class="tom-3" x1="779.2" y1="335.2" x2="791.0" y2="346.0"/>
+<line class="tom-3" x1="737.9" y1="330.1" x2="812.1" y2="285.7"/>
+<line class="tom-3" x1="737.9" y1="330.1" x2="761.7" y2="328.1"/>
+<line class="tom-3" x1="737.9" y1="330.1" x2="751.2" y2="338.5"/>
+<line class="tom-3" x1="737.9" y1="330.1" x2="745.2" y2="271.4"/>
+<line class="tom-3" x1="737.9" y1="330.1" x2="678.9" y2="340.4"/>
+<line class="tom-3" x1="678.3" y1="282.5" x2="589.7" y2="255.1"/>
+<line class="tom-3" x1="678.3" y1="282.5" x2="655.0" y2="350.0"/>
+<line class="tom-3" x1="678.3" y1="282.5" x2="729.6" y2="259.6"/>
+<line class="tom-3" x1="678.3" y1="282.5" x2="791.0" y2="346.0"/>
+<line class="tom-3" x1="767.0" y1="383.2" x2="746.6" y2="409.5"/>
+<line class="tom-3" x1="767.0" y1="383.2" x2="754.7" y2="374.1"/>
+<line class="tom-3" x1="841.2" y1="296.8" x2="815.2" y2="301.7"/>
+<line class="tom-3" x1="841.2" y1="296.8" x2="812.1" y2="285.7"/>
+<line class="tom-3" x1="841.2" y1="296.8" x2="854.9" y2="217.6"/>
+<line class="tom-3" x1="841.2" y1="296.8" x2="844.7" y2="317.5"/>
+<line class="tom-3" x1="823.1" y1="354.7" x2="812.5" y2="364.9"/>
+<line class="tom-3" x1="793.2" y1="317.1" x2="784.2" y2="299.5"/>
+<line class="tom-3" x1="815.2" y1="301.7" x2="812.1" y2="285.7"/>
+<line class="tom-3" x1="745.5" y1="286.7" x2="729.6" y2="259.6"/>
+<line class="tom-3" x1="745.5" y1="286.7" x2="745.2" y2="271.4"/>
+<line class="tom-3" x1="739.4" y1="373.1" x2="757.7" y2="359.1"/>
+<line class="tom-3" x1="739.4" y1="373.1" x2="754.7" y2="374.1"/>
+<line class="tom-3" x1="812.5" y1="364.9" x2="801.3" y2="375.1"/>
+<line class="tom-3" x1="676.5" y1="409.4" x2="657.8" y2="385.1"/>
+<line class="tom-3" x1="787.3" y1="369.5" x2="801.3" y2="375.1"/>
+<line class="tom-3" x1="787.3" y1="369.5" x2="779.7" y2="356.4"/>
+<line class="tom-3" x1="761.7" y1="328.1" x2="751.2" y2="338.5"/>
+<line class="tom-3" x1="854.9" y1="217.6" x2="824.8" y2="174.8"/>
+<line class="tom-3" x1="784.2" y1="299.5" x2="770.9" y2="306.1"/>
+<line class="tom-3" x1="730.8" y1="219.1" x2="723.5" y2="176.2"/>
+<line class="tom-3" x1="730.8" y1="219.1" x2="745.2" y2="219.7"/>
+<line class="tom-3" x1="655.0" y1="350.0" x2="678.9" y2="340.4"/>
+<line class="tom-3" x1="655.0" y1="350.0" x2="657.8" y2="385.1"/>
+<line class="tom-3" x1="895.7" y1="323.5" x2="931.6" y2="251.2"/>
+<line class="tom-3" x1="895.7" y1="323.5" x2="935.7" y2="311.4"/>
+<line class="tom-3" x1="939.4" y1="381.0" x2="935.7" y2="311.4"/>
+<line x1="939.4" y1="381.0" x2="975.4" y2="467.7"/>
+<line class="tom-3" x1="844.7" y1="317.5" x2="861.0" y2="349.5"/>
+<line class="tom-3" x1="844.7" y1="317.5" x2="833.0" y2="326.4"/>
+<line x1="801.3" y1="375.1" x2="860.5" y2="511.7"/>
+<line class="tom-3" x1="729.6" y1="259.6" x2="745.2" y2="271.4"/>
+<line class="tom-3" x1="779.7" y1="356.4" x2="791.0" y2="346.0"/>
+<line class="tom-3" x1="931.6" y1="251.2" x2="935.7" y2="311.4"/>
+<line x1="931.6" y1="251.2" x2="918.3" y2="262.4"/>
+<line class="tom-3" x1="760.0" y1="269.4" x2="745.2" y2="271.4"/>
+<line class="tom-3" x1="746.6" y1="409.5" x2="754.7" y2="374.1"/>
+<line class="tom-3" x1="678.9" y1="340.4" x2="692.4" y2="349.8"/>
+<line class="tom-3" x1="757.7" y1="359.1" x2="754.7" y2="374.1"/>
+<line class="tom-4" x1="882.1" y1="99.9" x2="869.9" y2="90.4"/>
+<line class="tom-4" x1="882.1" y1="99.9" x2="819.9" y2="104.4"/>
+<line class="tom-4" x1="882.1" y1="99.9" x2="880.7" y2="115.0"/>
+<line class="tom-4" x1="869.9" y1="90.4" x2="883.9" y2="84.1"/>
+<line class="tom-4" x1="821.5" y1="66.0" x2="819.9" y2="104.4"/>
+<line class="tom-4" x1="883.9" y1="84.1" x2="873.3" y2="68.7"/>
+<line class="tom-4" x1="905.0" y1="107.3" x2="935.8" y2="134.2"/>
+<line class="tom-4" x1="905.0" y1="107.3" x2="880.7" y2="115.0"/>
+<line class="tom-4" x1="873.3" y1="68.7" x2="888.1" y2="68.0"/>
+<line class="tom-4" x1="858.5" y1="118.1" x2="868.0" y2="106.9"/>
+<line x1="888.1" y1="68.0" x2="898.9" y2="57.9"/>
+<line class="tom-4" x1="856.4" y1="97.2" x2="868.0" y2="106.9"/>
+<line class="tom-4" x1="856.4" y1="97.2" x2="843.1" y2="104.4"/>
+<line class="tom-4" x1="935.8" y1="134.2" x2="964.2" y2="98.3"/>
+<line class="tom-4" x1="868.0" y1="106.9" x2="843.1" y2="104.4"/>
+<line class="tom-4" x1="939.9" y1="79.0" x2="964.2" y2="98.3"/>
+<line class="tom-4" x1="819.9" y1="104.4" x2="843.1" y2="104.4"/>
+<line x1="964.2" y1="98.3" x2="944.4" y2="110.6"/>
+</g>
+<g class="notas-do-grafo">
+<circle class="nota-grande tom-0" cx="146.9" cy="288.6" r="6.0"/>
+<circle class="nota-grande tom-0" cx="112.8" cy="248.0" r="6.0"/>
+<circle class="nota tom-0" cx="150.6" cy="360.6" r="4.1"/>
+<circle class="nota tom-0" cx="197.9" cy="322.8" r="4.1"/>
+<circle class="nota tom-0" cx="78.9" cy="282.3" r="4.8"/>
+<circle class="nota tom-0" cx="113.8" cy="280.6" r="5.0"/>
+<circle class="nota tom-0" cx="167.6" cy="162.5" r="4.1"/>
+<circle class="nota tom-0" cx="128.3" cy="254.0" r="4.8"/>
+<circle class="nota tom-0" cx="48.3" cy="192.6" r="4.5"/>
+<circle class="nota tom-0" cx="99.1" cy="257.1" r="4.5"/>
+<circle class="nota tom-0" cx="182.8" cy="280.8" r="4.8"/>
+<circle class="nota tom-0" cx="153.8" cy="173.6" r="3.5"/>
+<circle class="nota tom-0" cx="69.2" cy="221.7" r="4.5"/>
+<circle class="nota tom-0" cx="96.3" cy="337.0" r="4.8"/>
+<circle class="nota tom-0" cx="152.7" cy="273.3" r="4.1"/>
+<circle class="nota tom-0" cx="258.9" cy="297.8" r="4.5"/>
+<circle class="nota tom-0" cx="68.5" cy="237.2" r="4.1"/>
+<circle class="nota tom-0" cx="292.6" cy="230.7" r="4.1"/>
+<circle class="nota tom-0" cx="144.9" cy="249.4" r="4.1"/>
+<circle class="nota tom-0" cx="140.5" cy="264.0" r="4.8"/>
+<circle class="nota tom-0" cx="231.4" cy="277.3" r="4.1"/>
+<circle class="nota tom-0" cx="104.2" cy="380.2" r="5.0"/>
+<circle class="nota tom-0" cx="128.0" cy="290.9" r="3.5"/>
+<circle class="nota tom-0" cx="123.4" cy="268.5" r="4.1"/>
+<circle class="nota tom-0" cx="167.5" cy="282.0" r="4.1"/>
+<circle class="nota tom-0" cx="134.6" cy="278.2" r="4.1"/>
+<circle class="nota tom-0" cx="198.8" cy="211.4" r="4.8"/>
+<circle class="nota tom-0" cx="200.7" cy="258.8" r="4.5"/>
+<circle class="nota tom-0" cx="197.6" cy="241.4" r="4.5"/>
+<circle class="nota tom-0" cx="157.1" cy="258.9" r="4.1"/>
+<circle class="nota tom-0" cx="167.9" cy="302.7" r="4.5"/>
+<circle class="nota tom-0" cx="45.9" cy="312.7" r="4.1"/>
+<circle class="nota tom-0" cx="86.5" cy="296.0" r="4.5"/>
+<circle class="nota tom-0" cx="101.4" cy="310.0" r="4.5"/>
+<circle class="nota tom-0" cx="250.5" cy="276.1" r="4.8"/>
+<circle class="nota tom-0" cx="101.5" cy="290.9" r="4.8"/>
+<circle class="nota tom-0" cx="48.2" cy="279.6" r="3.5"/>
+<circle class="nota tom-0" cx="216.4" cy="263.9" r="4.1"/>
+<circle class="nota tom-0" cx="123.7" cy="235.9" r="4.1"/>
+<circle class="nota tom-0" cx="30.1" cy="316.8" r="3.5"/>
+<circle class="nota-grande tom-1" cx="414.5" cy="410.9" r="5.6"/>
+<circle class="nota tom-1" cx="387.3" cy="365.1" r="5.0"/>
+<circle class="nota tom-1" cx="552.9" cy="276.7" r="3.5"/>
+<circle class="nota tom-1" cx="430.5" cy="415.9" r="4.5"/>
+<circle class="nota tom-1" cx="419.1" cy="314.7" r="3.5"/>
+<circle class="nota tom-1" cx="515.7" cy="378.3" r="4.5"/>
+<circle class="nota tom-1" cx="452.5" cy="385.6" r="4.5"/>
+<circle class="nota tom-1" cx="397.1" cy="377.5" r="4.5"/>
+<circle class="nota tom-1" cx="425.0" cy="383.7" r="4.1"/>
+<circle class="nota tom-1" cx="412.1" cy="392.0" r="4.8"/>
+<circle class="nota tom-1" cx="320.0" cy="383.4" r="4.1"/>
+<circle class="nota tom-1" cx="522.4" cy="430.7" r="4.1"/>
+<circle class="nota tom-1" cx="401.7" cy="420.3" r="4.1"/>
+<circle class="nota tom-1" cx="391.4" cy="409.7" r="4.1"/>
+<circle class="nota tom-1" cx="373.8" cy="401.8" r="4.5"/>
+<circle class="nota tom-1" cx="412.2" cy="376.2" r="4.1"/>
+<circle class="nota tom-1" cx="397.3" cy="393.9" r="3.5"/>
+<circle class="nota tom-1" cx="365.8" cy="430.3" r="4.8"/>
+<circle class="nota tom-1" cx="457.8" cy="409.9" r="4.5"/>
+<circle class="nota tom-1" cx="508.3" cy="426.1" r="4.1"/>
+<circle class="nota tom-1" cx="369.1" cy="371.2" r="4.1"/>
+<circle class="nota tom-1" cx="536.5" cy="391.4" r="4.5"/>
+<circle class="nota tom-1" cx="438.1" cy="391.2" r="4.5"/>
+<circle class="nota tom-1" cx="454.7" cy="447.8" r="3.5"/>
+<circle class="nota tom-1" cx="371.5" cy="480.5" r="3.5"/>
+<circle class="nota tom-1" cx="376.7" cy="386.7" r="4.5"/>
+<circle class="nota tom-1" cx="425.5" cy="399.4" r="4.1"/>
+<circle class="nota tom-2" cx="506.3" cy="132.6" r="5.0"/>
+<circle class="nota tom-2" cx="528.3" cy="164.5" r="3.5"/>
+<circle class="nota tom-2" cx="527.4" cy="178.9" r="4.1"/>
+<circle class="nota tom-2" cx="489.1" cy="149.7" r="4.5"/>
+<circle class="nota tom-2" cx="607.1" cy="68.7" r="3.5"/>
+<circle class="nota tom-2" cx="490.1" cy="134.4" r="4.5"/>
+<circle class="nota tom-2" cx="463.4" cy="128.3" r="4.5"/>
+<circle class="nota tom-2" cx="475.4" cy="99.1" r="4.5"/>
+<circle class="nota tom-2" cx="386.1" cy="109.6" r="4.1"/>
+<circle class="nota tom-2" cx="479.1" cy="121.1" r="4.5"/>
+<circle class="nota tom-2" cx="495.3" cy="120.2" r="4.1"/>
+<circle class="nota tom-2" cx="543.6" cy="113.0" r="4.5"/>
+<circle class="nota tom-2" cx="341.1" cy="67.0" r="3.5"/>
+<circle class="nota tom-2" cx="475.2" cy="138.2" r="4.5"/>
+<circle class="nota tom-2" cx="470.8" cy="154.2" r="4.1"/>
+<circle class="nota tom-2" cx="523.0" cy="129.2" r="4.1"/>
+<circle class="nota tom-2" cx="426.6" cy="80.1" r="4.1"/>
+<circle class="nota tom-2" cx="504.6" cy="148.5" r="4.5"/>
+<circle class="nota-grande tom-3" cx="779.2" cy="335.2" r="5.3"/>
+<circle class="nota-grande tom-3" cx="737.9" cy="330.1" r="5.3"/>
+<circle class="nota tom-3" cx="678.3" cy="282.5" r="5.0"/>
+<circle class="nota tom-3" cx="767.0" cy="383.2" r="4.1"/>
+<circle class="nota-grande tom-3" cx="841.2" cy="296.8" r="5.3"/>
+<circle class="nota tom-3" cx="823.1" cy="354.7" r="3.5"/>
+<circle class="nota tom-3" cx="793.2" cy="317.1" r="3.5"/>
+<circle class="nota tom-3" cx="815.2" cy="301.7" r="4.1"/>
+<circle class="nota tom-3" cx="745.5" cy="286.7" r="4.1"/>
+<circle class="nota tom-3" cx="739.4" cy="373.1" r="4.1"/>
+<circle class="nota tom-3" cx="812.5" cy="364.9" r="4.1"/>
+<circle class="nota tom-3" cx="812.1" cy="285.7" r="4.5"/>
+<circle class="nota tom-3" cx="676.5" cy="409.4" r="3.5"/>
+<circle class="nota tom-3" cx="787.3" cy="369.5" r="4.1"/>
+<circle class="nota tom-3" cx="589.7" cy="255.1" r="3.5"/>
+<circle class="nota tom-3" cx="761.7" cy="328.1" r="4.1"/>
+<circle class="nota tom-3" cx="854.9" cy="217.6" r="4.1"/>
+<circle class="nota tom-3" cx="784.2" cy="299.5" r="4.1"/>
+<circle class="nota tom-3" cx="730.8" cy="219.1" r="4.1"/>
+<circle class="nota tom-3" cx="655.0" cy="350.0" r="4.5"/>
+<circle class="nota tom-3" cx="895.7" cy="323.5" r="4.1"/>
+<circle class="nota tom-3" cx="939.4" cy="381.0" r="4.1"/>
+<circle class="nota tom-3" cx="824.8" cy="174.8" r="3.5"/>
+<circle class="nota tom-3" cx="844.7" cy="317.5" r="4.5"/>
+<circle class="nota tom-3" cx="723.5" cy="176.2" r="3.5"/>
+<circle class="nota tom-3" cx="801.3" cy="375.1" r="4.5"/>
+<circle class="nota tom-3" cx="861.0" cy="349.5" r="3.5"/>
+<circle class="nota tom-3" cx="729.6" cy="259.6" r="4.5"/>
+<circle class="nota tom-3" cx="779.7" cy="356.4" r="4.5"/>
+<circle class="nota tom-3" cx="770.9" cy="306.1" r="4.1"/>
+<circle class="nota tom-3" cx="931.6" cy="251.2" r="4.5"/>
+<circle class="nota tom-3" cx="760.0" cy="269.4" r="3.5"/>
+<circle class="nota tom-3" cx="746.6" cy="409.5" r="4.1"/>
+<circle class="nota tom-3" cx="751.2" cy="338.5" r="4.1"/>
+<circle class="nota tom-3" cx="745.2" cy="219.7" r="3.5"/>
+<circle class="nota tom-3" cx="745.2" cy="271.4" r="4.8"/>
+<circle class="nota tom-3" cx="678.9" cy="340.4" r="4.5"/>
+<circle class="nota tom-3" cx="657.8" cy="385.1" r="4.1"/>
+<circle class="nota tom-3" cx="757.7" cy="359.1" r="4.1"/>
+<circle class="nota tom-3" cx="692.4" cy="349.8" r="3.5"/>
+<circle class="nota tom-3" cx="754.7" cy="374.1" r="4.8"/>
+<circle class="nota tom-3" cx="833.0" cy="326.4" r="3.5"/>
+<circle class="nota tom-3" cx="791.0" cy="346.0" r="4.5"/>
+<circle class="nota tom-3" cx="935.7" cy="311.4" r="4.5"/>
+<circle class="nota tom-4" cx="882.1" cy="99.9" r="4.5"/>
+<circle class="nota tom-4" cx="869.9" cy="90.4" r="4.5"/>
+<circle class="nota tom-4" cx="821.5" cy="66.0" r="3.5"/>
+<circle class="nota tom-4" cx="883.9" cy="84.1" r="4.5"/>
+<circle class="nota tom-4" cx="905.0" cy="107.3" r="4.1"/>
+<circle class="nota tom-4" cx="873.3" cy="68.7" r="4.1"/>
+<circle class="nota tom-4" cx="858.5" cy="118.1" r="3.5"/>
+<circle class="nota tom-4" cx="888.1" cy="68.0" r="4.1"/>
+<circle class="nota tom-4" cx="856.4" cy="97.2" r="4.1"/>
+<circle class="nota tom-4" cx="935.8" cy="134.2" r="4.1"/>
+<circle class="nota tom-4" cx="868.0" cy="106.9" r="4.5"/>
+<circle class="nota tom-4" cx="939.9" cy="79.0" r="3.5"/>
+<circle class="nota tom-4" cx="819.9" cy="104.4" r="4.5"/>
+<circle class="nota tom-4" cx="880.7" cy="115.0" r="4.1"/>
+<circle class="nota tom-4" cx="843.1" cy="104.4" r="4.5"/>
+<circle class="nota tom-4" cx="964.2" cy="98.3" r="4.5"/>
+<circle class="nota-solta" cx="965.5" cy="245.6" r="2.2"/>
+<circle class="nota-solta" cx="80.0" cy="331.5" r="3.5"/>
+<circle class="nota-solta" cx="975.4" cy="467.7" r="3.5"/>
+<circle class="nota-solta" cx="918.3" cy="262.4" r="3.5"/>
+<circle class="nota-solta" cx="162.2" cy="54.7" r="2.2"/>
+<circle class="nota-solta" cx="944.4" cy="110.6" r="3.5"/>
+<circle class="nota-solta" cx="477.5" cy="44.3" r="3.5"/>
+<circle class="nota-solta" cx="961.0" cy="133.3" r="2.2"/>
+<circle class="nota-solta" cx="913.5" cy="70.1" r="2.2"/>
+<circle class="nota-solta" cx="964.7" cy="501.4" r="2.2"/>
+<circle class="nota-solta" cx="342.9" cy="531.7" r="2.2"/>
+<circle class="nota-solta" cx="50.3" cy="93.0" r="3.5"/>
+<circle class="nota-solta" cx="791.9" cy="542.6" r="2.2"/>
+<circle class="nota-solta" cx="924.6" cy="64.9" r="2.2"/>
+<circle class="nota-solta" cx="29.6" cy="490.2" r="3.5"/>
+<circle class="nota-solta" cx="79.5" cy="433.8" r="3.5"/>
+<circle class="nota-solta" cx="70.1" cy="452.4" r="2.2"/>
+<circle class="nota-solta" cx="928.7" cy="449.5" r="2.2"/>
+<circle class="nota-solta" cx="898.9" cy="57.9" r="3.5"/>
+<circle class="nota-solta" cx="860.5" cy="511.7" r="3.5"/>
+<circle class="nota-solta" cx="69.3" cy="83.7" r="3.5"/>
+<circle class="nota-solta" cx="957.5" cy="110.4" r="2.2"/>
+</g>
+<text class="rotulo-do-grafo" x="147" y="344" text-anchor="middle">clientes/</text>
+<text class="rotulo-do-grafo" x="379" y="454" text-anchor="end">reunioes/</text>
+<text class="rotulo-do-grafo" x="551" y="138" text-anchor="start">decisoes/</text>
+<text class="rotulo-do-grafo" x="808" y="340" text-anchor="start">estudos/</text>
+<text class="rotulo-do-grafo" x="882" y="139" text-anchor="middle">pessoal/</text>
+<circle class="anel-da-nota-realcada" cx="468.4" cy="376.9" r="11"/>
+<circle class="nota-realcada" cx="468.4" cy="376.9" r="4.6"/>
+<text class="rotulo-da-nota-realcada" x="468" y="345" text-anchor="middle">2026-11-12-reforma.md</text>
+</svg>
+<!-- /grafo:jeito-raiz -->
+<!-- grafo:jeito-raiz-celular -->
+<svg class="grafo-de-notas grafo-jeito-raiz-celular" viewBox="0 0 390 470" role="img" aria-label="Grafo de notas com cinco áreas: clientes, decisões, reuniões, estudos e pessoal. A nota da reunião de 12/11 está realçada." preserveAspectRatio="xMidYMid meet">
+<g class="ligacoes-do-grafo">
+<line class="tom-0" x1="97.3" y1="94.4" x2="70.0" y2="78.5"/>
+<line class="tom-0" x1="97.3" y1="94.4" x2="135.6" y2="87.0"/>
+<line class="tom-0" x1="97.3" y1="94.4" x2="95.6" y2="112.9"/>
+<line x1="97.3" y1="94.4" x2="309.9" y2="231.3"/>
+<line class="tom-0" x1="70.0" y1="78.5" x2="79.1" y2="106.7"/>
+<line x1="70.0" y1="78.5" x2="75.8" y2="39.7"/>
+<line class="tom-0" x1="140.5" y1="129.3" x2="107.5" y2="188.6"/>
+<line class="tom-0" x1="140.5" y1="129.3" x2="114.0" y2="149.4"/>
+<line class="tom-0" x1="108.9" y1="130.3" x2="114.0" y2="149.4"/>
+<line class="tom-0" x1="108.9" y1="130.3" x2="95.6" y2="112.9"/>
+<line class="tom-0" x1="108.9" y1="130.3" x2="113.2" y2="113.4"/>
+<line class="tom-0" x1="79.1" y1="106.7" x2="95.6" y2="112.9"/>
+<line class="tom-0" x1="79.1" y1="106.7" x2="66.6" y2="124.1"/>
+<line class="tom-0" x1="191.4" y1="54.5" x2="175.7" y2="59.3"/>
+<line class="ligacao-realcada" x1="191.4" y1="54.5" x2="122.0" y2="253.9"/>
+<line class="tom-0" x1="107.5" y1="188.6" x2="114.0" y2="149.4"/>
+<line x1="107.5" y1="188.6" x2="246.2" y2="298.8"/>
+<line class="tom-0" x1="122.9" y1="98.9" x2="135.6" y2="87.0"/>
+<line class="tom-0" x1="122.9" y1="98.9" x2="115.9" y2="83.3"/>
+<line class="tom-0" x1="122.9" y1="98.9" x2="113.2" y2="113.4"/>
+<line class="tom-0" x1="38.8" y1="145.2" x2="66.6" y2="124.1"/>
+<line x1="38.8" y1="145.2" x2="17.4" y2="201.1"/>
+<line class="tom-0" x1="135.6" y1="87.0" x2="115.9" y2="83.3"/>
+<line class="tom-0" x1="95.6" y1="112.9" x2="113.2" y2="113.4"/>
+<line class="tom-1" x1="293.2" y1="77.4" x2="285.2" y2="52.4"/>
+<line class="tom-1" x1="293.2" y1="77.4" x2="296.1" y2="97.9"/>
+<line class="tom-1" x1="293.2" y1="77.4" x2="299.7" y2="60.9"/>
+<line class="tom-1" x1="293.2" y1="77.4" x2="254.3" y2="137.1"/>
+<line class="tom-1" x1="293.2" y1="77.4" x2="311.0" y2="88.8"/>
+<line class="tom-1" x1="285.2" y1="52.4" x2="299.7" y2="60.9"/>
+<line class="tom-1" x1="296.1" y1="97.9" x2="254.3" y2="137.1"/>
+<line x1="296.1" y1="97.9" x2="309.9" y2="231.3"/>
+<line class="tom-1" x1="328.2" y1="83.5" x2="328.4" y2="63.2"/>
+<line class="tom-1" x1="328.2" y1="83.5" x2="311.0" y2="88.8"/>
+<line class="tom-1" x1="328.2" y1="83.5" x2="313.1" y2="71.6"/>
+<line x1="328.2" y1="83.5" x2="163.5" y2="271.4"/>
+<line class="tom-1" x1="328.4" y1="63.2" x2="313.1" y2="71.6"/>
+<line x1="328.4" y1="63.2" x2="368.3" y2="21.2"/>
+<line class="tom-1" x1="311.0" y1="88.8" x2="313.1" y2="71.6"/>
+<line class="tom-2" x1="100.5" y1="272.5" x2="132.7" y2="279.4"/>
+<line class="tom-2" x1="100.5" y1="272.5" x2="84.5" y2="280.7"/>
+<line class="tom-2" x1="100.5" y1="272.5" x2="163.5" y2="271.4"/>
+<line class="tom-2" x1="100.5" y1="272.5" x2="115.6" y2="287.8"/>
+<line class="tom-2" x1="100.5" y1="272.5" x2="124.2" y2="325.2"/>
+<line class="tom-2" x1="100.5" y1="272.5" x2="118.1" y2="270.6"/>
+<line class="ligacao-realcada" x1="85.4" y1="222.0" x2="122.0" y2="253.9"/>
+<line class="tom-2" x1="132.7" y1="279.4" x2="166.0" y2="251.9"/>
+<line class="tom-2" x1="132.7" y1="279.4" x2="115.6" y2="287.8"/>
+<line class="ligacao-realcada" x1="122.0" y1="253.9" x2="118.1" y2="270.6"/>
+<line class="tom-2" x1="124.3" y1="303.6" x2="93.6" y2="309.0"/>
+<line class="tom-2" x1="124.3" y1="303.6" x2="140.1" y2="296.2"/>
+<line class="tom-2" x1="124.3" y1="303.6" x2="124.2" y2="325.2"/>
+<line class="tom-2" x1="84.5" y1="280.7" x2="93.6" y2="309.0"/>
+<line class="tom-2" x1="84.5" y1="280.7" x2="115.6" y2="287.8"/>
+<line class="tom-2" x1="163.5" y1="271.4" x2="166.0" y2="251.9"/>
+<line class="tom-2" x1="163.5" y1="271.4" x2="140.1" y2="296.2"/>
+<line class="tom-2" x1="140.1" y1="296.2" x2="124.2" y2="325.2"/>
+<line class="tom-3" x1="294.4" y1="286.1" x2="307.2" y2="273.8"/>
+<line class="tom-3" x1="294.4" y1="286.1" x2="258.4" y2="234.6"/>
+<line class="tom-3" x1="294.4" y1="286.1" x2="245.4" y2="281.4"/>
+<line class="tom-3" x1="294.4" y1="286.1" x2="333.8" y2="320.3"/>
+<line class="tom-3" x1="294.4" y1="286.1" x2="309.1" y2="296.1"/>
+<line class="tom-3" x1="309.9" y1="231.3" x2="297.9" y2="219.1"/>
+<line class="tom-3" x1="307.2" y1="273.8" x2="309.1" y2="296.1"/>
+<line x1="307.2" y1="273.8" x2="171.0" y2="402.6"/>
+<line class="tom-3" x1="258.4" y1="234.6" x2="261.1" y2="269.4"/>
+<line class="tom-3" x1="258.4" y1="234.6" x2="297.9" y2="219.1"/>
+<line class="tom-3" x1="246.2" y1="298.8" x2="255.6" y2="313.9"/>
+<line class="tom-3" x1="246.2" y1="298.8" x2="263.2" y2="294.9"/>
+<line class="tom-3" x1="255.6" y1="313.9" x2="269.8" y2="322.8"/>
+<line class="tom-3" x1="255.6" y1="313.9" x2="263.2" y2="294.9"/>
+<line class="tom-3" x1="245.4" y1="281.4" x2="263.2" y2="294.9"/>
+<line class="tom-3" x1="355.7" y1="318.4" x2="333.8" y2="320.3"/>
+<line class="tom-3" x1="355.7" y1="318.4" x2="359.1" y2="281.0"/>
+<line class="tom-3" x1="261.1" y1="269.4" x2="276.9" y2="284.7"/>
+<line class="tom-3" x1="261.1" y1="269.4" x2="278.4" y2="268.0"/>
+<line class="tom-3" x1="276.9" y1="284.7" x2="278.4" y2="268.0"/>
+<line class="tom-3" x1="333.8" y1="320.3" x2="309.1" y2="296.1"/>
+<line class="tom-3" x1="333.8" y1="320.3" x2="359.1" y2="281.0"/>
+<line x1="359.1" y1="281.0" x2="375.8" y2="279.9"/>
+<line class="tom-4" x1="197.8" y1="423.0" x2="205.0" y2="395.1"/>
+<line class="tom-4" x1="197.8" y1="423.0" x2="182.6" y2="414.7"/>
+<line class="tom-4" x1="197.8" y1="423.0" x2="210.9" y2="411.7"/>
+<line class="tom-4" x1="197.8" y1="423.0" x2="222.1" y2="398.2"/>
+<line class="tom-4" x1="188.7" y1="399.0" x2="182.6" y2="414.7"/>
+<line class="tom-4" x1="156.0" y1="409.3" x2="171.0" y2="402.6"/>
+<line class="tom-4" x1="205.0" y1="395.1" x2="210.9" y2="411.7"/>
+<line class="tom-4" x1="205.0" y1="395.1" x2="222.1" y2="398.2"/>
+<line x1="222.1" y1="398.2" x2="227.1" y2="414.1"/>
+</g>
+<g class="notas-do-grafo">
+<circle class="nota tom-0" cx="97.3" cy="94.4" r="4.4"/>
+<circle class="nota tom-0" cx="70.0" cy="78.5" r="4.2"/>
+<circle class="nota tom-0" cx="140.5" cy="129.3" r="3.8"/>
+<circle class="nota tom-0" cx="108.9" cy="130.3" r="4.2"/>
+<circle class="nota tom-0" cx="79.1" cy="106.7" r="4.2"/>
+<circle class="nota tom-0" cx="191.4" cy="54.5" r="3.8"/>
+<circle class="nota tom-0" cx="107.5" cy="188.6" r="4.2"/>
+<circle class="nota tom-0" cx="122.9" cy="98.9" r="4.2"/>
+<circle class="nota tom-0" cx="38.8" cy="145.2" r="3.8"/>
+<circle class="nota tom-0" cx="114.0" cy="149.4" r="4.2"/>
+<circle class="nota tom-0" cx="135.6" cy="87.0" r="4.2"/>
+<circle class="nota tom-0" cx="115.9" cy="83.3" r="3.8"/>
+<circle class="nota tom-0" cx="175.7" cy="59.3" r="3.2"/>
+<circle class="nota tom-0" cx="95.6" cy="112.9" r="4.4"/>
+<circle class="nota tom-0" cx="66.6" cy="124.1" r="3.8"/>
+<circle class="nota tom-0" cx="113.2" cy="113.4" r="4.2"/>
+<circle class="nota tom-1" cx="293.2" cy="77.4" r="4.7"/>
+<circle class="nota tom-1" cx="285.2" cy="52.4" r="3.8"/>
+<circle class="nota tom-1" cx="296.1" cy="97.9" r="4.2"/>
+<circle class="nota tom-1" cx="328.2" cy="83.5" r="4.4"/>
+<circle class="nota tom-1" cx="299.7" cy="60.9" r="3.8"/>
+<circle class="nota tom-1" cx="254.3" cy="137.1" r="3.8"/>
+<circle class="nota tom-1" cx="328.4" cy="63.2" r="4.2"/>
+<circle class="nota tom-1" cx="311.0" cy="88.8" r="4.2"/>
+<circle class="nota tom-1" cx="313.1" cy="71.6" r="4.2"/>
+<circle class="nota-grande tom-2" cx="100.5" cy="272.5" r="4.9"/>
+<circle class="nota tom-2" cx="85.4" cy="222.0" r="3.2"/>
+<circle class="nota tom-2" cx="132.7" cy="279.4" r="4.2"/>
+<circle class="nota tom-2" cx="124.3" cy="303.6" r="4.2"/>
+<circle class="nota tom-2" cx="84.5" cy="280.7" r="4.2"/>
+<circle class="nota tom-2" cx="163.5" cy="271.4" r="4.4"/>
+<circle class="nota tom-2" cx="166.0" cy="251.9" r="3.8"/>
+<circle class="nota tom-2" cx="93.6" cy="309.0" r="3.8"/>
+<circle class="nota tom-2" cx="140.1" cy="296.2" r="4.2"/>
+<circle class="nota tom-2" cx="115.6" cy="287.8" r="4.2"/>
+<circle class="nota tom-2" cx="124.2" cy="325.2" r="4.2"/>
+<circle class="nota tom-2" cx="118.1" cy="270.6" r="3.8"/>
+<circle class="nota tom-3" cx="294.4" cy="286.1" r="4.7"/>
+<circle class="nota tom-3" cx="309.9" cy="231.3" r="4.2"/>
+<circle class="nota tom-3" cx="307.2" cy="273.8" r="4.2"/>
+<circle class="nota tom-3" cx="258.4" cy="234.6" r="4.2"/>
+<circle class="nota tom-3" cx="246.2" cy="298.8" r="4.2"/>
+<circle class="nota tom-3" cx="255.6" cy="313.9" r="4.2"/>
+<circle class="nota tom-3" cx="245.4" cy="281.4" r="3.8"/>
+<circle class="nota tom-3" cx="355.7" cy="318.4" r="3.8"/>
+<circle class="nota tom-3" cx="261.1" cy="269.4" r="4.2"/>
+<circle class="nota tom-3" cx="276.9" cy="284.7" r="3.8"/>
+<circle class="nota tom-3" cx="333.8" cy="320.3" r="4.4"/>
+<circle class="nota tom-3" cx="269.8" cy="322.8" r="3.2"/>
+<circle class="nota tom-3" cx="309.1" cy="296.1" r="4.2"/>
+<circle class="nota tom-3" cx="278.4" cy="268.0" r="3.8"/>
+<circle class="nota tom-3" cx="263.2" cy="294.9" r="4.2"/>
+<circle class="nota tom-3" cx="359.1" cy="281.0" r="4.2"/>
+<circle class="nota tom-3" cx="297.9" cy="219.1" r="3.8"/>
+<circle class="nota tom-4" cx="197.8" cy="423.0" r="4.4"/>
+<circle class="nota tom-4" cx="188.7" cy="399.0" r="3.2"/>
+<circle class="nota tom-4" cx="156.0" cy="409.3" r="3.2"/>
+<circle class="nota tom-4" cx="171.0" cy="402.6" r="3.8"/>
+<circle class="nota tom-4" cx="205.0" cy="395.1" r="4.2"/>
+<circle class="nota tom-4" cx="182.6" cy="414.7" r="3.8"/>
+<circle class="nota tom-4" cx="210.9" cy="411.7" r="3.8"/>
+<circle class="nota tom-4" cx="222.1" cy="398.2" r="4.2"/>
+<circle class="nota-solta" cx="359.2" cy="56.6" r="2.1"/>
+<circle class="nota-solta" cx="363.0" cy="443.2" r="2.1"/>
+<circle class="nota-solta" cx="162.6" cy="424.4" r="2.1"/>
+<circle class="nota-solta" cx="17.4" cy="201.1" r="3.2"/>
+<circle class="nota-solta" cx="227.1" cy="414.1" r="3.2"/>
+<circle class="nota-solta" cx="375.8" cy="279.9" r="3.2"/>
+<circle class="nota-solta" cx="368.3" cy="21.2" r="3.2"/>
+<circle class="nota-solta" cx="75.8" cy="39.7" r="3.2"/>
+</g>
+<text class="rotulo-do-grafo" x="97" y="66" text-anchor="middle">clientes/</text>
+<text class="rotulo-do-grafo" x="277" y="82" text-anchor="end">decisoes/</text>
+<text class="rotulo-do-grafo" x="88" y="260" text-anchor="end">reunioes/</text>
+<text class="rotulo-do-grafo" x="317" y="263" text-anchor="start">estudos/</text>
+<text class="rotulo-do-grafo" x="198" y="447" text-anchor="middle">pessoal/</text>
+<circle class="anel-da-nota-realcada" cx="122.0" cy="253.9" r="11"/>
+<circle class="nota-realcada" cx="122.0" cy="253.9" r="4.6"/>
+<text class="rotulo-da-nota-realcada" x="122" y="204" text-anchor="middle">2026-11-12-reforma.md</text>
+</svg>
+<!-- /grafo:jeito-raiz-celular -->
+          <figcaption>Cada ponto é uma nota sua. Cada linha é uma ligação entre duas.</figcaption>
+        </figure>
+        <figure class="figura-da-janela-pequena">
+          <div class="janela-pequena" aria-hidden="true">
+            <div class="barra-de-titulo"><span class="tres-pontos"><i></i><i></i><i></i></span><span class="nome-da-pasta">meu-cerebro</span></div>
+            <div class="corpo-da-janela-pequena">
+              <div class="barra-de-atividades" aria-hidden="true"><span class="atividade atividade-ativa"><svg class="icone" aria-hidden="true"><use href="#icone-arquivos"/></svg></span><span class="atividade"><svg class="icone" aria-hidden="true"><use href="#icone-busca"/></svg></span><span class="atividade"><svg class="icone" aria-hidden="true"><use href="#icone-conversa"/></svg></span></div>
+              <ul class="pasta-da-janela-pequena">
+                <li class="cabecalho-da-arvore">EXPLORADOR</li>
+                <li>clientes</li><li>reunioes</li><li class="selecionada">2026-11-12-reforma.md</li><li>decisoes</li><li>estudos</li><li>pessoal</li>
+              </ul>
+              <div class="conversa-da-janela-pequena">
+                <span class="traco-pergunta"></span>
+                <span class="traco-resposta"></span>
+                <span class="traco-resposta curto"></span>
+                <span class="traco-fonte"></span>
+                <span class="traco-campo"></span>
+              </div>
+            </div>
+            <div class="barra-de-status"><span class="ramo-do-status"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-ramo"/></svg>main</span><span class="itens-do-status"><span>Markdown</span></span></div>
+          </div>
+          <figcaption>A pasta de um lado, a conversa do outro.</figcaption>
+        </figure>
+      </div>
+
+      <div class="conteudo">
+        <ul class="tres-pontos-do-metodo">
+          <li><strong>Arquivos seus, em texto simples.</strong> Abrem em qualquer computador, hoje e daqui a dez anos. Nada fica preso em aplicativo.</li>
+          <li><strong>A IA trabalha dentro da pasta.</strong> Lê, escreve, organiza e liga uma nota à outra. Você vê tudo o que ela mexeu.</li>
+          <li><strong>Você só conversa.</strong> Nenhuma linha de código. Se você sabe mandar mensagem, sabe usar.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. como funciona -->
+    <section class="secao" id="como-funciona" aria-labelledby="titulo-de-como-funciona">
+      <div class="conteudo">
+        <h2 class="titulo-de-secao titulo-de-como-funciona" id="titulo-de-como-funciona">Ela consulta o seu cérebro <b>antes de responder.</b></h2>
+        <ol class="linha-do-tempo" aria-label="Como a IA responde">
+          <li>Você pergunta</li>
+          <li>A IA abre o seu cérebro</li>
+          <li>Encontra o que já foi decidido</li>
+          <li>Responde com a fonte</li>
+        </ol>
+
+        <figure class="janela-do-editor cena-da-resposta" aria-label="Exemplo ilustrativo: a resposta da IA ao lado do arquivo de onde ela tirou a informação">
+          <div class="barra-de-titulo">
+            <span class="tres-pontos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="nome-da-pasta">meu-cerebro</span>
+            <span class="etiqueta">exemplo ilustrativo</span>
+          </div>
+          <div class="corpo-da-cena">
+            <div class="barra-de-atividades" aria-hidden="true"><span class="atividade atividade-ativa"><svg class="icone" aria-hidden="true"><use href="#icone-arquivos"/></svg></span><span class="atividade"><svg class="icone" aria-hidden="true"><use href="#icone-busca"/></svg></span><span class="atividade"><svg class="icone" aria-hidden="true"><use href="#icone-ramo"/></svg></span><span class="atividade"><svg class="icone" aria-hidden="true"><use href="#icone-extensoes"/></svg></span><span class="atividade"><svg class="icone" aria-hidden="true"><use href="#icone-conversa"/></svg></span></div>
+            <div class="lado-da-conversa painel-da-conversa">
+              <div class="cabecalho-da-conversa"><span>CONVERSA</span><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-conversa"/></svg></div>
+              <div class="mensagens-da-conversa">
+                <p class="balao-da-pergunta">O que ficou combinado com o cliente da reforma na última reunião?</p>
+                <p class="resposta-da-ia">Na reunião de 12/11 ficou combinado: projeto executivo até 05/12, duas revisões incluídas e pagamento em 3 parcelas.</p>
+                <p class="fonte-da-resposta">
+                  <svg class="icone" aria-hidden="true"><use href="#icone-documento"/></svg>
+                  <span><em>Fonte:</em> <span class="nome-do-arquivo">reunioes/2026-11-12-reforma.md</span></span>
+                </p>
+              </div>
+              <div class="campo-da-conversa" aria-hidden="true"><span>Escreva uma mensagem</span><svg class="icone" aria-hidden="true"><use href="#icone-enviar"/></svg></div>
+            </div>
+            <div class="lado-do-arquivo arquivo-aberto">
+              <div class="abas-do-editor">
+                <span class="aba aba-ativa"><svg class="icone-da-aba" aria-hidden="true"><use href="#icone-documento"/></svg>2026-11-12-reforma.md<svg class="fechar-aba" aria-hidden="true"><use href="#icone-fechar"/></svg></span>
+                <span class="aba aba-alterada"><svg class="icone-da-aba" aria-hidden="true"><use href="#icone-documento"/></svg>ata.md<i class="ponto-alterado" aria-label="alterado"></i></span>
+              </div>
+              <div class="trilha-de-caminho">reunioes<svg class="separador-da-trilha" aria-hidden="true"><use href="#icone-seta"/></svg>2026-11-12-reforma.md</div>
+              <div class="texto-do-arquivo">
+                <ol class="linhas-do-arquivo">
+<li data-n="1"><span class="marca-md">---</span></li>
+<li data-n="2"><span class="chave-md">data:</span> 2026-11-12</li>
+<li data-n="3"><span class="chave-md">cliente:</span> reforma</li>
+<li data-n="4"><span class="marca-md">---</span></li>
+<li data-n="5"><span class="titulo-md"># Reunião com o cliente</span></li>
+<li data-n="6"></li>
+<li data-n="7"><span class="titulo-md">## Combinado</span></li>
+<li data-n="8" class="linha-usada">- Projeto executivo até 05/12</li>
+<li data-n="9" class="linha-usada">- Duas revisões incluídas</li>
+<li data-n="10" class="linha-usada">- Pagamento em 3 parcelas</li>
+<li data-n="11"></li>
+<li data-n="12"><span class="titulo-md">## Próximos passos</span></li>
+<li data-n="13">- Enviar a planta revisada</li>
+<li data-n="14">- Marcar a visita à obra</li>
+</ol>
+                <div class="mini-mapa" aria-hidden="true"><i class="" style="width:30%"></i><i class="" style="width:70%"></i><i class="" style="width:62%"></i><i class="" style="width:30%"></i><i class="" style="width:80%"></i><i class="" style="width:0%"></i><i class="" style="width:50%"></i><i class="barra-usada" style="width:88%"></i><i class="barra-usada" style="width:76%"></i><i class="barra-usada" style="width:82%"></i><i class="" style="width:0%"></i><i class="" style="width:60%"></i><i class="" style="width:74%"></i><i class="" style="width:66%"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="barra-de-status" aria-hidden="true">
+            <span class="ramo-do-status"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-ramo"/></svg>main</span>
+            <span class="itens-do-status"><span>Ln 8, Col 1</span><span>UTF-8</span><span>Markdown</span></span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. usos -->
+    <section class="secao" id="usos" aria-labelledby="titulo-dos-usos">
+      <div class="conteudo">
+        <h2 class="titulo-de-secao" id="titulo-dos-usos">Um cérebro para <b>cada parte da vida.</b></h2>
+        <div class="fileira-de-usos">
+          <article class="cartao-de-uso">
+            <img src="imagens/uso-vida-pessoal-chave-do-carro.webp" alt="Mão segurando a chave de um carro, com o painel aceso ao fundo" width="800" height="1120" loading="lazy">
+            <div class="topo-do-cartao">
+              <h3>Vida pessoal</h3>
+              <p class="pergunta-do-uso">“Quando vence o seguro do carro?”</p>
+            </div>
+            <p class="texto-do-uso">Contas, viagens, saúde e casa num lugar só.</p>
+          </article>
+          <article class="cartao-de-uso">
+            <img src="imagens/uso-trabalho-notebook-a-noite.webp" alt="Notebook aberto numa mesa à noite, iluminado por uma luminária" width="800" height="1120" loading="lazy">
+            <div class="topo-do-cartao">
+              <h3>Trabalho</h3>
+              <p class="pergunta-do-uso">“O que eu combinei com esse cliente?”</p>
+            </div>
+            <p class="texto-do-uso">Clientes, prazos, propostas e cada reunião.</p>
+          </article>
+          <article class="cartao-de-uso">
+            <img src="imagens/uso-estudo-livro-e-luminaria.webp" alt="Livro aberto e tablet numa mesa de estudo perto da janela, com a luminária acesa" width="800" height="1120" loading="lazy">
+            <div class="topo-do-cartao">
+              <h3>Estudo</h3>
+              <p class="pergunta-do-uso">“O que eu já estudei sobre isso?”</p>
+            </div>
+            <p class="texto-do-uso">Aulas, livros e vídeos viram notas ligadas entre si.</p>
+          </article>
+          <article class="cartao-de-uso">
+            <img src="imagens/uso-empresa-sala-de-reuniao.webp" alt="Sala de reunião vazia com mesa comprida e luminárias acesas" width="800" height="1120" loading="lazy">
+            <div class="topo-do-cartao">
+              <h3>Empresa</h3>
+              <p class="pergunta-do-uso">“Como a gente faz isso aqui?”</p>
+            </div>
+            <p class="texto-do-uso">O jeito de trabalhar da empresa escrito num lugar só, para a equipe e para a IA.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. o que ele alcança -->
+    <section class="secao" id="onde-ele-trabalha" aria-labelledby="titulo-do-alcance">
+      <div class="conteudo">
+        <div class="grade-do-alcance">
+          <h2 class="titulo-de-secao" id="titulo-do-alcance">Ele trabalha onde <b>você já trabalha.</b></h2>
+          <p class="texto-de-secao">Com a sua autorização, a IA sai da pasta e chega nos serviços que você usa. Por padrão, ela pede o seu ok antes de enviar ou mudar qualquer coisa.</p>
+        </div>
+        <ul class="lista-do-alcance">
+          <li><span class="servico">Agenda</span><span class="pergunta-do-servico">“Como está a minha semana?”</span><span class="acao-do-servico">Ela lê os compromissos, marca e remarca.</span></li>
+          <li><span class="servico">Arquivos</span><span class="pergunta-do-servico">“Acha o contrato desse cliente.”</span><span class="acao-do-servico">Ela encontra no Drive, lê a planilha e cria o documento novo.</span></li>
+          <li><span class="servico">E-mail</span><span class="pergunta-do-servico">“O que o contador pediu?”</span><span class="acao-do-servico">Ela acha a conversa, resume e deixa a resposta em rascunho.</span></li>
+          <li><span class="servico">Tarefas</span><span class="pergunta-do-servico">“O que está atrasado?”</span><span class="acao-do-servico">Ela olha o quadro do Trello ou do Notion e cria o cartão.</span></li>
+        </ul>
+        <div class="passo-seguinte">
+          <span class="servico">No celular, pelo WhatsApp.</span>
+          <p><b>O passo seguinte:</b> um assistente que consulta o seu cérebro e responde no WhatsApp, montado pela Nasco Company em projeto à parte.</p>
+        </div>
+        <p class="linha-pequena">As conexões usam a sua assinatura da IA e a sua conta em cada serviço.</p>
+      </div>
+    </section>
+
+    <!-- 7. cresce com o uso -->
+    <section class="secao" id="cresce-com-o-uso" aria-labelledby="titulo-do-crescimento">
+      <div class="conteudo">
+        <h2 class="titulo-de-secao" id="titulo-do-crescimento">Quanto mais você usa, <b>mais ele conhece você.</b></h2>
+        <p class="texto-de-secao">A IA é a mesma para todo mundo. O que muda é o seu cérebro: cada conversa deixa alguma coisa guardada.</p>
+
+        <div class="bloco-do-crescimento">
+          <figure class="tres-momentos">
+            <span class="etiqueta">exemplo ilustrativo</span>
+            <div class="momentos">
+              <div class="momento">
+<!-- grafo:primeiro-dia -->
+<svg class="grafo-de-notas grafo-crescimento grafo-primeiro-dia" viewBox="0 0 440 300" role="img" aria-label="Primeiro dia: sete notas, quase sem ligações." preserveAspectRatio="xMidYMid meet">
+<g class="ligacoes-do-grafo">
+<line class="tom-3" x1="363.5" y1="198.8" x2="389.2" y2="231.0"/>
+</g>
+<g class="notas-do-grafo">
+<circle class="nota tom-0" cx="104.9" cy="100.0" r="3.6"/>
+<circle class="nota tom-1" cx="279.2" cy="85.0" r="4.5"/>
+<circle class="nota tom-1" cx="214.5" cy="80.1" r="3.6"/>
+<circle class="nota-grande tom-2" cx="200.3" cy="184.5" r="5.0"/>
+<circle class="nota-grande tom-3" cx="363.5" cy="198.8" r="5.4"/>
+<circle class="nota tom-3" cx="389.2" cy="231.0" r="4.0"/>
+<circle class="nota tom-4" cx="68.4" cy="226.1" r="4.0"/>
+</g>
+</svg>
+<!-- /grafo:primeiro-dia -->
+                <p>primeiro dia</p>
+              </div>
+              <div class="momento">
+<!-- grafo:primeiro-mes -->
+<svg class="grafo-de-notas grafo-crescimento grafo-primeiro-mes" viewBox="0 0 440 300" role="img" aria-label="Primeiro mês: dezenas de notas, os grupos começam a aparecer." preserveAspectRatio="xMidYMid meet">
+<g class="ligacoes-do-grafo">
+<line class="tom-0" x1="104.9" y1="100.0" x2="55.2" y2="141.7"/>
+<line class="tom-0" x1="55.2" y1="141.7" x2="149.7" y2="69.8"/>
+<line class="tom-0" x1="152.3" y1="130.7" x2="166.0" y2="138.2"/>
+<line x1="152.3" y1="130.7" x2="179.6" y2="175.0"/>
+<line class="tom-1" x1="279.2" y1="85.0" x2="267.8" y2="74.5"/>
+<line class="tom-2" x1="200.3" y1="184.5" x2="179.6" y2="175.0"/>
+<line class="tom-2" x1="200.3" y1="184.5" x2="181.5" y2="190.9"/>
+<line class="tom-2" x1="200.3" y1="184.5" x2="217.7" y2="198.8"/>
+<line class="tom-2" x1="179.6" y1="175.0" x2="181.5" y2="190.9"/>
+<line class="tom-2" x1="179.6" y1="175.0" x2="138.6" y2="174.0"/>
+<line x1="181.5" y1="190.9" x2="68.4" y2="226.1"/>
+<line class="tom-2" x1="217.7" y1="198.8" x2="212.6" y2="213.2"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="389.2" y2="231.0"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="374.7" y2="176.7"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="364.8" y2="165.3"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="359.1" y2="222.8"/>
+<line class="tom-3" x1="389.7" y1="182.4" x2="400.7" y2="193.1"/>
+<line class="tom-3" x1="374.7" y1="176.7" x2="364.8" y2="165.3"/>
+</g>
+<g class="notas-do-grafo">
+<circle class="nota tom-0" cx="104.9" cy="100.0" r="3.6"/>
+<circle class="nota-grande tom-0" cx="55.2" cy="141.7" r="5.4"/>
+<circle class="nota tom-0" cx="152.3" cy="130.7" r="4.2"/>
+<circle class="nota tom-0" cx="76.6" cy="73.3" r="4.2"/>
+<circle class="nota tom-0" cx="73.2" cy="183.0" r="3.6"/>
+<circle class="nota tom-0" cx="149.7" cy="69.8" r="4.2"/>
+<circle class="nota tom-0" cx="76.9" cy="43.7" r="3.6"/>
+<circle class="nota tom-0" cx="166.0" cy="138.2" r="4.0"/>
+<circle class="nota tom-0" cx="74.4" cy="99.6" r="4.0"/>
+<circle class="nota tom-0" cx="124.4" cy="103.7" r="3.1"/>
+<circle class="nota tom-0" cx="115.1" cy="74.6" r="4.0"/>
+<circle class="nota tom-1" cx="279.2" cy="85.0" r="4.5"/>
+<circle class="nota tom-1" cx="299.1" cy="65.1" r="3.1"/>
+<circle class="nota tom-1" cx="208.4" cy="30.3" r="3.1"/>
+<circle class="nota tom-1" cx="263.8" cy="89.6" r="3.6"/>
+<circle class="nota tom-1" cx="234.6" cy="111.4" r="3.6"/>
+<circle class="nota tom-1" cx="267.8" cy="74.5" r="3.6"/>
+<circle class="nota tom-1" cx="310.5" cy="56.2" r="3.6"/>
+<circle class="nota tom-1" cx="214.5" cy="80.1" r="3.6"/>
+<circle class="nota tom-1" cx="258.9" cy="62.3" r="4.0"/>
+<circle class="nota-grande tom-2" cx="200.3" cy="184.5" r="5.0"/>
+<circle class="nota tom-2" cx="202.1" cy="152.6" r="3.6"/>
+<circle class="nota tom-2" cx="179.6" cy="175.0" r="4.5"/>
+<circle class="nota tom-2" cx="181.5" cy="190.9" r="4.2"/>
+<circle class="nota tom-2" cx="217.7" cy="198.8" r="4.2"/>
+<circle class="nota tom-2" cx="138.6" cy="174.0" r="3.1"/>
+<circle class="nota tom-2" cx="212.6" cy="213.2" r="3.6"/>
+<circle class="nota-grande tom-3" cx="363.5" cy="198.8" r="5.4"/>
+<circle class="nota tom-3" cx="389.2" cy="231.0" r="4.0"/>
+<circle class="nota tom-3" cx="341.3" cy="170.4" r="3.6"/>
+<circle class="nota tom-3" cx="288.9" cy="273.6" r="3.6"/>
+<circle class="nota tom-3" cx="389.7" cy="182.4" r="3.6"/>
+<circle class="nota tom-3" cx="374.7" cy="176.7" r="3.6"/>
+<circle class="nota tom-3" cx="364.8" cy="165.3" r="4.0"/>
+<circle class="nota tom-3" cx="280.1" cy="169.1" r="4.0"/>
+<circle class="nota tom-3" cx="400.7" cy="193.1" r="4.2"/>
+<circle class="nota tom-3" cx="359.1" cy="222.8" r="3.6"/>
+<circle class="nota tom-3" cx="398.8" cy="211.5" r="3.1"/>
+<circle class="nota tom-3" cx="377.8" cy="191.2" r="3.6"/>
+<circle class="nota tom-4" cx="68.4" cy="226.1" r="4.0"/>
+<circle class="nota tom-4" cx="43.5" cy="184.9" r="3.6"/>
+<circle class="nota tom-4" cx="56.7" cy="240.6" r="4.0"/>
+</g>
+</svg>
+<!-- /grafo:primeiro-mes -->
+                <p>primeiro mês</p>
+              </div>
+              <div class="momento">
+<!-- grafo:seis-meses -->
+<svg class="grafo-de-notas grafo-crescimento grafo-seis-meses" viewBox="0 0 440 300" role="img" aria-label="Seis meses: 146 notas ligadas em cinco áreas." preserveAspectRatio="xMidYMid meet">
+<g class="ligacoes-do-grafo">
+<line class="tom-0" x1="104.9" y1="100.0" x2="55.2" y2="141.7"/>
+<line class="tom-0" x1="104.9" y1="100.0" x2="147.2" y2="115.8"/>
+<line class="tom-0" x1="55.2" y1="141.7" x2="70.3" y2="135.6"/>
+<line class="tom-0" x1="55.2" y1="141.7" x2="65.2" y2="53.3"/>
+<line class="tom-0" x1="55.2" y1="141.7" x2="149.7" y2="69.8"/>
+<line class="tom-0" x1="55.2" y1="141.7" x2="40.1" y2="124.3"/>
+<line class="tom-0" x1="55.2" y1="141.7" x2="89.8" y2="99.9"/>
+<line class="tom-0" x1="55.2" y1="141.7" x2="167.8" y2="112.4"/>
+<line class="tom-0" x1="55.2" y1="141.7" x2="62.8" y2="122.5"/>
+<line class="tom-0" x1="55.2" y1="141.7" x2="96.7" y2="114.1"/>
+<line class="tom-0" x1="117.0" y1="90.3" x2="131.0" y2="83.6"/>
+<line class="tom-0" x1="117.0" y1="90.3" x2="124.4" y2="103.7"/>
+<line class="tom-0" x1="117.0" y1="90.3" x2="115.1" y2="74.6"/>
+<line x1="117.0" y1="90.3" x2="243.4" y2="183.0"/>
+<line x1="117.0" y1="90.3" x2="214.7" y2="144.3"/>
+<line class="tom-0" x1="70.3" y1="135.6" x2="62.8" y2="122.5"/>
+<line class="tom-0" x1="57.4" y1="91.0" x2="76.6" y2="73.3"/>
+<line class="tom-0" x1="57.4" y1="91.0" x2="74.4" y2="99.6"/>
+<line class="tom-0" x1="152.3" y1="130.7" x2="147.2" y2="115.8"/>
+<line class="tom-0" x1="152.3" y1="130.7" x2="166.0" y2="138.2"/>
+<line class="tom-0" x1="152.3" y1="130.7" x2="167.8" y2="112.4"/>
+<line x1="152.3" y1="130.7" x2="179.6" y2="175.0"/>
+<line class="tom-0" x1="76.6" y1="73.3" x2="65.2" y2="53.3"/>
+<line class="tom-0" x1="76.6" y1="73.3" x2="87.5" y2="84.7"/>
+<line class="tom-0" x1="76.6" y1="73.3" x2="99.7" y2="75.3"/>
+<line class="tom-0" x1="186.5" y1="71.5" x2="170.2" y2="93.1"/>
+<line class="tom-0" x1="186.5" y1="71.5" x2="153.4" y2="85.2"/>
+<line class="tom-0" x1="65.2" y1="53.3" x2="76.9" y2="43.7"/>
+<line class="tom-0" x1="73.2" y1="183.0" x2="106.5" y2="152.1"/>
+<line x1="73.2" y1="183.0" x2="303.3" y2="42.4"/>
+<line class="tom-0" x1="133.3" y1="54.2" x2="149.7" y2="69.8"/>
+<line class="tom-0" x1="133.3" y1="54.2" x2="134.4" y2="69.2"/>
+<line class="tom-0" x1="133.3" y1="54.2" x2="148.7" y2="45.2"/>
+<line class="tom-0" x1="149.7" y1="69.8" x2="134.4" y2="69.2"/>
+<line class="tom-0" x1="149.7" y1="69.8" x2="148.7" y2="45.2"/>
+<line class="tom-0" x1="40.1" y1="124.3" x2="62.8" y2="122.5"/>
+<line class="tom-0" x1="147.2" y1="115.8" x2="166.0" y2="138.2"/>
+<line class="tom-0" x1="147.2" y1="115.8" x2="167.8" y2="112.4"/>
+<line class="tom-0" x1="106.5" y1="152.1" x2="96.7" y2="114.1"/>
+<line class="tom-0" x1="87.5" y1="84.7" x2="99.7" y2="75.3"/>
+<line class="tom-0" x1="87.5" y1="84.7" x2="89.8" y2="99.9"/>
+<line class="tom-0" x1="99.7" y1="75.3" x2="115.1" y2="74.6"/>
+<line class="tom-0" x1="131.0" y1="83.6" x2="115.1" y2="74.6"/>
+<line class="tom-0" x1="141.1" y1="94.5" x2="153.8" y2="102.0"/>
+<line class="tom-0" x1="141.1" y1="94.5" x2="153.4" y2="85.2"/>
+<line x1="76.9" y1="43.7" x2="90.6" y2="29.1"/>
+<line class="tom-0" x1="89.8" y1="99.9" x2="74.4" y2="99.6"/>
+<line class="tom-0" x1="166.0" y1="138.2" x2="177.1" y2="147.9"/>
+<line class="tom-0" x1="170.2" y1="93.1" x2="167.8" y2="112.4"/>
+<line class="tom-0" x1="170.2" y1="93.1" x2="153.4" y2="85.2"/>
+<line class="tom-0" x1="74.4" y1="99.6" x2="96.7" y2="114.1"/>
+<line class="tom-0" x1="153.8" y1="102.0" x2="153.4" y2="85.2"/>
+<line x1="148.7" y1="45.2" x2="167.2" y2="30.9"/>
+<line class="tom-1" x1="279.2" y1="85.0" x2="243.1" y2="63.8"/>
+<line class="tom-1" x1="279.2" y1="85.0" x2="291.3" y2="109.0"/>
+<line class="tom-1" x1="279.2" y1="85.0" x2="267.8" y2="74.5"/>
+<line class="tom-1" x1="279.2" y1="85.0" x2="283.1" y2="69.5"/>
+<line x1="279.2" y1="85.0" x2="93.9" y2="258.6"/>
+<line class="tom-1" x1="243.1" y1="63.8" x2="306.9" y2="109.3"/>
+<line class="tom-1" x1="243.1" y1="63.8" x2="297.6" y2="123.2"/>
+<line class="tom-1" x1="243.1" y1="63.8" x2="238.7" y2="81.3"/>
+<line class="tom-1" x1="243.1" y1="63.8" x2="258.9" y2="62.3"/>
+<line class="tom-1" x1="368.5" y1="77.5" x2="331.1" y2="34.0"/>
+<line class="tom-1" x1="368.5" y1="77.5" x2="310.5" y2="56.2"/>
+<line x1="368.5" y1="77.5" x2="411.1" y2="91.3"/>
+<line class="tom-1" x1="306.9" y1="109.3" x2="297.6" y2="123.2"/>
+<line class="tom-1" x1="306.9" y1="109.3" x2="291.3" y2="109.0"/>
+<line class="tom-1" x1="306.9" y1="109.3" x2="276.4" y2="111.1"/>
+<line class="tom-1" x1="303.3" y1="42.4" x2="331.1" y2="34.0"/>
+<line class="tom-1" x1="303.3" y1="42.4" x2="310.5" y2="56.2"/>
+<line class="tom-1" x1="303.3" y1="42.4" x2="292.4" y2="52.8"/>
+<line x1="303.3" y1="42.4" x2="314.6" y2="220.6"/>
+<line class="tom-1" x1="250.1" y1="96.2" x2="263.8" y2="89.6"/>
+<line class="tom-1" x1="250.1" y1="96.2" x2="261.9" y2="106.7"/>
+<line class="tom-1" x1="250.1" y1="96.2" x2="234.6" y2="111.4"/>
+<line class="tom-1" x1="299.1" y1="65.1" x2="296.3" y2="79.5"/>
+<line class="tom-1" x1="291.3" y1="109.0" x2="276.4" y2="111.1"/>
+<line class="tom-1" x1="291.9" y1="93.9" x2="283.1" y2="69.5"/>
+<line class="tom-1" x1="291.9" y1="93.9" x2="296.3" y2="79.5"/>
+<line class="tom-1" x1="238.7" y1="81.3" x2="214.5" y2="80.1"/>
+<line class="tom-1" x1="238.7" y1="81.3" x2="253.6" y2="78.7"/>
+<line class="tom-1" x1="208.4" y1="30.3" x2="216.7" y2="42.1"/>
+<line class="tom-1" x1="263.8" y1="89.6" x2="261.9" y2="106.7"/>
+<line class="tom-1" x1="273.2" y1="58.7" x2="267.8" y2="74.5"/>
+<line class="tom-1" x1="216.7" y1="42.1" x2="214.5" y2="80.1"/>
+<line class="tom-1" x1="261.9" y1="106.7" x2="234.6" y2="111.4"/>
+<line class="tom-1" x1="283.1" y1="69.5" x2="296.3" y2="79.5"/>
+<line class="tom-1" x1="257.3" y1="45.0" x2="258.9" y2="62.3"/>
+<line class="tom-1" x1="253.6" y1="78.7" x2="258.9" y2="62.3"/>
+<line class="tom-2" x1="200.3" y1="184.5" x2="232.4" y2="171.1"/>
+<line class="tom-2" x1="200.3" y1="184.5" x2="203.0" y2="168.1"/>
+<line class="tom-2" x1="200.3" y1="184.5" x2="179.6" y2="175.0"/>
+<line class="tom-2" x1="200.3" y1="184.5" x2="181.5" y2="190.9"/>
+<line class="tom-2" x1="200.3" y1="184.5" x2="201.8" y2="200.6"/>
+<line class="tom-2" x1="200.3" y1="184.5" x2="217.7" y2="198.8"/>
+<line x1="200.3" y1="184.5" x2="314.6" y2="220.6"/>
+<line class="tom-2" x1="202.1" y1="152.6" x2="203.0" y2="168.1"/>
+<line class="tom-2" x1="202.1" y1="152.6" x2="214.7" y2="144.3"/>
+<line class="tom-2" x1="186.6" y1="161.2" x2="203.0" y2="168.1"/>
+<line class="tom-2" x1="186.6" y1="161.2" x2="179.6" y2="175.0"/>
+<line class="tom-2" x1="232.4" y1="171.1" x2="243.4" y2="183.0"/>
+<line class="tom-2" x1="232.4" y1="171.1" x2="217.7" y2="198.8"/>
+<line x1="232.4" y1="171.1" x2="363.5" y2="198.8"/>
+<line x1="232.4" y1="171.1" x2="108.6" y2="215.9"/>
+<line x1="232.4" y1="171.1" x2="66.0" y2="200.4"/>
+<line class="tom-2" x1="203.0" y1="168.1" x2="214.7" y2="144.3"/>
+<line x1="203.0" y1="168.1" x2="314.6" y2="220.6"/>
+<line class="tom-2" x1="179.6" y1="175.0" x2="181.5" y2="190.9"/>
+<line class="tom-2" x1="179.6" y1="175.0" x2="138.6" y2="174.0"/>
+<line class="tom-2" x1="181.5" y1="190.9" x2="201.8" y2="200.6"/>
+<line x1="181.5" y1="190.9" x2="68.4" y2="226.1"/>
+<line class="tom-2" x1="243.4" y1="183.0" x2="217.7" y2="198.8"/>
+<line x1="243.4" y1="183.0" x2="25.7" y2="222.4"/>
+<line class="tom-2" x1="165.7" y1="233.9" x2="175.7" y2="205.1"/>
+<line class="tom-2" x1="201.8" y1="200.6" x2="212.6" y2="213.2"/>
+<line class="tom-2" x1="217.7" y1="198.8" x2="212.6" y2="213.2"/>
+<line class="tom-2" x1="189.6" y1="208.7" x2="175.7" y2="205.1"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="346.1" y2="237.7"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="389.2" y2="231.0"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="342.1" y2="222.6"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="374.7" y2="176.7"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="364.8" y2="165.3"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="349.2" y2="190.4"/>
+<line class="tom-3" x1="363.5" y1="198.8" x2="359.1" y2="222.8"/>
+<line x1="363.5" y1="198.8" x2="93.9" y2="258.6"/>
+<line class="tom-3" x1="346.1" y1="237.7" x2="316.9" y2="238.4"/>
+<line class="tom-3" x1="346.1" y1="237.7" x2="331.2" y2="243.5"/>
+<line class="tom-3" x1="346.1" y1="237.7" x2="296.1" y2="248.9"/>
+<line class="tom-3" x1="346.1" y1="237.7" x2="350.4" y2="209.5"/>
+<line class="tom-3" x1="346.1" y1="237.7" x2="400.7" y2="193.1"/>
+<line class="tom-3" x1="314.6" y1="220.6" x2="315.2" y2="205.3"/>
+<line class="tom-3" x1="389.2" y1="231.0" x2="374.0" y2="228.6"/>
+<line x1="389.2" y1="231.0" x2="403.9" y2="277.5"/>
+<line class="tom-3" x1="341.3" y1="170.4" x2="335.5" y2="184.1"/>
+<line x1="341.3" y1="170.4" x2="108.6" y2="215.9"/>
+<line class="tom-3" x1="316.9" y1="238.4" x2="331.2" y2="243.5"/>
+<line class="tom-3" x1="337.5" y1="200.3" x2="328.1" y2="228.4"/>
+<line class="tom-3" x1="337.5" y1="200.3" x2="324.1" y2="193.4"/>
+<line class="tom-3" x1="337.5" y1="200.3" x2="328.4" y2="212.8"/>
+<line class="tom-3" x1="288.9" y1="273.6" x2="326.5" y2="270.9"/>
+<line class="tom-3" x1="288.9" y1="273.6" x2="296.1" y2="248.9"/>
+<line class="tom-3" x1="361.8" y1="237.6" x2="374.0" y2="228.6"/>
+<line class="tom-3" x1="361.8" y1="237.6" x2="350.4" y2="209.5"/>
+<line class="tom-3" x1="388.1" y1="201.8" x2="389.7" y2="182.4"/>
+<line class="tom-3" x1="388.1" y1="201.8" x2="400.7" y2="193.1"/>
+<line class="tom-3" x1="315.2" y1="205.3" x2="328.4" y2="212.8"/>
+<line class="tom-3" x1="389.7" y1="182.4" x2="400.7" y2="193.1"/>
+<line class="tom-3" x1="342.1" y1="222.6" x2="359.1" y2="222.8"/>
+<line class="tom-3" x1="343.0" y1="253.1" x2="326.5" y2="270.9"/>
+<line class="tom-3" x1="343.0" y1="253.1" x2="331.2" y2="243.5"/>
+<line class="tom-3" x1="360.0" y1="179.8" x2="364.8" y2="165.3"/>
+<line class="tom-3" x1="360.0" y1="179.8" x2="349.2" y2="190.4"/>
+<line class="tom-3" x1="374.7" y1="176.7" x2="364.8" y2="165.3"/>
+<line class="tom-3" x1="349.2" y1="190.4" x2="335.5" y2="184.1"/>
+<line class="tom-3" x1="264.2" y1="183.8" x2="278.1" y2="188.9"/>
+<line class="tom-3" x1="264.2" y1="183.8" x2="280.1" y2="169.1"/>
+<line class="tom-3" x1="278.1" y1="188.9" x2="280.1" y2="169.1"/>
+<line class="tom-3" x1="280.1" y1="169.1" x2="303.0" y2="170.0"/>
+<line class="tom-3" x1="374.0" y1="228.6" x2="350.4" y2="209.5"/>
+<line class="tom-3" x1="385.0" y1="216.9" x2="398.8" y2="211.5"/>
+<line class="tom-3" x1="302.7" y1="235.8" x2="296.1" y2="248.9"/>
+<line class="tom-3" x1="350.4" y1="209.5" x2="370.9" y2="213.9"/>
+<line class="tom-3" x1="350.4" y1="209.5" x2="377.8" y2="191.2"/>
+<line x1="400.7" y1="193.1" x2="423.5" y2="166.9"/>
+<line class="tom-3" x1="328.1" y1="228.4" x2="324.1" y2="193.4"/>
+<line class="tom-3" x1="328.1" y1="228.4" x2="328.4" y2="212.8"/>
+<line class="tom-3" x1="370.9" y1="213.9" x2="377.8" y2="191.2"/>
+<line class="tom-4" x1="68.4" y1="226.1" x2="81.1" y2="234.6"/>
+<line class="tom-4" x1="68.4" y1="226.1" x2="101.5" y2="230.5"/>
+<line class="tom-4" x1="25.7" y1="222.4" x2="37.2" y2="211.0"/>
+<line x1="25.7" y1="222.4" x2="12.5" y2="214.8"/>
+<line class="tom-4" x1="43.5" y1="184.9" x2="66.0" y2="200.4"/>
+<line class="tom-4" x1="43.5" y1="184.9" x2="37.2" y2="211.0"/>
+<line class="tom-4" x1="85.8" y1="207.3" x2="108.6" y2="215.9"/>
+<line class="tom-4" x1="85.8" y1="207.3" x2="66.0" y2="200.4"/>
+<line class="tom-4" x1="51.0" y1="254.9" x2="39.8" y2="243.4"/>
+<line class="tom-4" x1="51.0" y1="254.9" x2="56.7" y2="240.6"/>
+<line class="tom-4" x1="51.0" y1="254.9" x2="69.6" y2="267.6"/>
+<line class="tom-4" x1="108.6" y1="215.9" x2="132.0" y2="186.4"/>
+<line class="tom-4" x1="108.6" y1="215.9" x2="101.5" y2="230.5"/>
+<line class="tom-4" x1="93.9" y1="258.6" x2="93.4" y2="243.5"/>
+<line class="tom-4" x1="39.8" y1="243.4" x2="47.0" y2="228.7"/>
+<line class="tom-4" x1="39.8" y1="243.4" x2="19.4" y2="255.1"/>
+<line class="tom-4" x1="47.0" y1="228.7" x2="56.7" y2="240.6"/>
+<line class="tom-4" x1="47.0" y1="228.7" x2="37.2" y2="211.0"/>
+<line class="tom-4" x1="56.7" y1="240.6" x2="71.0" y2="244.3"/>
+<line class="tom-4" x1="122.4" y1="235.9" x2="101.5" y2="230.5"/>
+<line class="tom-4" x1="93.4" y1="243.5" x2="101.5" y2="230.5"/>
+</g>
+<g class="notas-do-grafo">
+<circle class="nota tom-0" cx="104.9" cy="100.0" r="3.6"/>
+<circle class="nota-grande tom-0" cx="55.2" cy="141.7" r="5.4"/>
+<circle class="nota tom-0" cx="117.0" cy="90.3" r="4.5"/>
+<circle class="nota tom-0" cx="70.3" cy="135.6" r="3.6"/>
+<circle class="nota tom-0" cx="57.4" cy="91.0" r="3.6"/>
+<circle class="nota tom-0" cx="152.3" cy="130.7" r="4.2"/>
+<circle class="nota tom-0" cx="76.6" cy="73.3" r="4.2"/>
+<circle class="nota tom-0" cx="186.5" cy="71.5" r="3.6"/>
+<circle class="nota tom-0" cx="65.2" cy="53.3" r="4.0"/>
+<circle class="nota tom-0" cx="73.2" cy="183.0" r="3.6"/>
+<circle class="nota tom-0" cx="133.3" cy="54.2" r="4.0"/>
+<circle class="nota tom-0" cx="149.7" cy="69.8" r="4.2"/>
+<circle class="nota tom-0" cx="40.1" cy="124.3" r="3.6"/>
+<circle class="nota tom-0" cx="147.2" cy="115.8" r="4.2"/>
+<circle class="nota tom-0" cx="106.5" cy="152.1" r="3.6"/>
+<circle class="nota tom-0" cx="87.5" cy="84.7" r="4.0"/>
+<circle class="nota tom-0" cx="99.7" cy="75.3" r="4.0"/>
+<circle class="nota tom-0" cx="131.0" cy="83.6" r="3.6"/>
+<circle class="nota tom-0" cx="141.1" cy="94.5" r="3.6"/>
+<circle class="nota tom-0" cx="76.9" cy="43.7" r="3.6"/>
+<circle class="nota tom-0" cx="89.8" cy="99.9" r="4.0"/>
+<circle class="nota tom-0" cx="166.0" cy="138.2" r="4.0"/>
+<circle class="nota tom-0" cx="170.2" cy="93.1" r="4.0"/>
+<circle class="nota tom-0" cx="177.1" cy="147.9" r="3.1"/>
+<circle class="nota tom-0" cx="74.4" cy="99.6" r="4.0"/>
+<circle class="nota tom-0" cx="124.4" cy="103.7" r="3.1"/>
+<circle class="nota tom-0" cx="167.8" cy="112.4" r="4.2"/>
+<circle class="nota tom-0" cx="134.4" cy="69.2" r="3.6"/>
+<circle class="nota tom-0" cx="153.8" cy="102.0" r="3.6"/>
+<circle class="nota tom-0" cx="62.8" cy="122.5" r="4.0"/>
+<circle class="nota tom-0" cx="153.4" cy="85.2" r="4.2"/>
+<circle class="nota tom-0" cx="96.7" cy="114.1" r="4.0"/>
+<circle class="nota tom-0" cx="148.7" cy="45.2" r="4.0"/>
+<circle class="nota tom-0" cx="115.1" cy="74.6" r="4.0"/>
+<circle class="nota tom-1" cx="279.2" cy="85.0" r="4.5"/>
+<circle class="nota tom-1" cx="243.1" cy="63.8" r="4.5"/>
+<circle class="nota tom-1" cx="368.5" cy="77.5" r="4.0"/>
+<circle class="nota tom-1" cx="306.9" cy="109.3" r="4.2"/>
+<circle class="nota tom-1" cx="297.6" cy="123.2" r="3.6"/>
+<circle class="nota tom-1" cx="303.3" cy="42.4" r="4.5"/>
+<circle class="nota tom-1" cx="250.1" cy="96.2" r="4.0"/>
+<circle class="nota tom-1" cx="299.1" cy="65.1" r="3.1"/>
+<circle class="nota tom-1" cx="331.1" cy="34.0" r="3.6"/>
+<circle class="nota tom-1" cx="291.3" cy="109.0" r="4.0"/>
+<circle class="nota tom-1" cx="291.9" cy="93.9" r="3.6"/>
+<circle class="nota tom-1" cx="238.7" cy="81.3" r="4.0"/>
+<circle class="nota tom-1" cx="208.4" cy="30.3" r="3.1"/>
+<circle class="nota tom-1" cx="263.8" cy="89.6" r="3.6"/>
+<circle class="nota tom-1" cx="273.2" cy="58.7" r="3.1"/>
+<circle class="nota tom-1" cx="216.7" cy="42.1" r="3.6"/>
+<circle class="nota tom-1" cx="261.9" cy="106.7" r="4.0"/>
+<circle class="nota tom-1" cx="234.6" cy="111.4" r="3.6"/>
+<circle class="nota tom-1" cx="267.8" cy="74.5" r="3.6"/>
+<circle class="nota tom-1" cx="283.1" cy="69.5" r="4.0"/>
+<circle class="nota tom-1" cx="276.4" cy="111.1" r="3.6"/>
+<circle class="nota tom-1" cx="310.5" cy="56.2" r="3.6"/>
+<circle class="nota tom-1" cx="292.4" cy="52.8" r="3.1"/>
+<circle class="nota tom-1" cx="296.3" cy="79.5" r="4.0"/>
+<circle class="nota tom-1" cx="214.5" cy="80.1" r="3.6"/>
+<circle class="nota tom-1" cx="257.3" cy="45.0" r="3.1"/>
+<circle class="nota tom-1" cx="253.6" cy="78.7" r="3.6"/>
+<circle class="nota tom-1" cx="258.9" cy="62.3" r="4.0"/>
+<circle class="nota-grande tom-2" cx="200.3" cy="184.5" r="5.0"/>
+<circle class="nota tom-2" cx="202.1" cy="152.6" r="3.6"/>
+<circle class="nota tom-2" cx="186.6" cy="161.2" r="3.6"/>
+<circle class="nota-grande tom-2" cx="232.4" cy="171.1" r="4.8"/>
+<circle class="nota tom-2" cx="203.0" cy="168.1" r="4.5"/>
+<circle class="nota tom-2" cx="179.6" cy="175.0" r="4.5"/>
+<circle class="nota tom-2" cx="181.5" cy="190.9" r="4.2"/>
+<circle class="nota tom-2" cx="243.4" cy="183.0" r="4.2"/>
+<circle class="nota tom-2" cx="214.7" cy="144.3" r="4.0"/>
+<circle class="nota tom-2" cx="165.7" cy="233.9" r="3.1"/>
+<circle class="nota tom-2" cx="201.8" cy="200.6" r="4.0"/>
+<circle class="nota tom-2" cx="217.7" cy="198.8" r="4.2"/>
+<circle class="nota tom-2" cx="189.6" cy="208.7" r="3.1"/>
+<circle class="nota tom-2" cx="138.6" cy="174.0" r="3.1"/>
+<circle class="nota tom-2" cx="175.7" cy="205.1" r="3.6"/>
+<circle class="nota tom-2" cx="212.6" cy="213.2" r="3.6"/>
+<circle class="nota-grande tom-3" cx="363.5" cy="198.8" r="5.4"/>
+<circle class="nota-grande tom-3" cx="346.1" cy="237.7" r="4.8"/>
+<circle class="nota tom-3" cx="314.6" cy="220.6" r="4.2"/>
+<circle class="nota tom-3" cx="389.2" cy="231.0" r="4.0"/>
+<circle class="nota tom-3" cx="341.3" cy="170.4" r="3.6"/>
+<circle class="nota tom-3" cx="316.9" cy="238.4" r="3.6"/>
+<circle class="nota tom-3" cx="337.5" cy="200.3" r="4.0"/>
+<circle class="nota tom-3" cx="288.9" cy="273.6" r="3.6"/>
+<circle class="nota tom-3" cx="361.8" cy="237.6" r="3.6"/>
+<circle class="nota tom-3" cx="388.1" cy="201.8" r="3.6"/>
+<circle class="nota tom-3" cx="315.2" cy="205.3" r="3.6"/>
+<circle class="nota tom-3" cx="389.7" cy="182.4" r="3.6"/>
+<circle class="nota tom-3" cx="342.1" cy="222.6" r="3.6"/>
+<circle class="nota tom-3" cx="343.0" cy="253.1" r="3.6"/>
+<circle class="nota tom-3" cx="360.0" cy="179.8" r="3.6"/>
+<circle class="nota tom-3" cx="326.5" cy="270.9" r="3.6"/>
+<circle class="nota tom-3" cx="374.7" cy="176.7" r="3.6"/>
+<circle class="nota tom-3" cx="331.2" cy="243.5" r="4.0"/>
+<circle class="nota tom-3" cx="364.8" cy="165.3" r="4.0"/>
+<circle class="nota tom-3" cx="349.2" cy="190.4" r="4.0"/>
+<circle class="nota tom-3" cx="264.2" cy="183.8" r="3.6"/>
+<circle class="nota tom-3" cx="335.5" cy="184.1" r="3.6"/>
+<circle class="nota tom-3" cx="278.1" cy="188.9" r="3.6"/>
+<circle class="nota tom-3" cx="280.1" cy="169.1" r="4.0"/>
+<circle class="nota tom-3" cx="374.0" cy="228.6" r="4.0"/>
+<circle class="nota tom-3" cx="385.0" cy="216.9" r="3.1"/>
+<circle class="nota tom-3" cx="302.7" cy="235.8" r="3.1"/>
+<circle class="nota tom-3" cx="296.1" cy="248.9" r="4.0"/>
+<circle class="nota tom-3" cx="350.4" cy="209.5" r="4.5"/>
+<circle class="nota tom-3" cx="400.7" cy="193.1" r="4.2"/>
+<circle class="nota tom-3" cx="328.1" cy="228.4" r="4.0"/>
+<circle class="nota tom-3" cx="359.1" cy="222.8" r="3.6"/>
+<circle class="nota tom-3" cx="370.9" cy="213.9" r="3.6"/>
+<circle class="nota tom-3" cx="398.8" cy="211.5" r="3.1"/>
+<circle class="nota tom-3" cx="324.1" cy="193.4" r="3.6"/>
+<circle class="nota tom-3" cx="303.0" cy="170.0" r="3.1"/>
+<circle class="nota tom-3" cx="377.8" cy="191.2" r="3.6"/>
+<circle class="nota tom-3" cx="328.4" cy="212.8" r="4.0"/>
+<circle class="nota tom-4" cx="68.4" cy="226.1" r="4.0"/>
+<circle class="nota tom-4" cx="25.7" cy="222.4" r="4.0"/>
+<circle class="nota tom-4" cx="43.5" cy="184.9" r="3.6"/>
+<circle class="nota tom-4" cx="85.8" cy="207.3" r="3.6"/>
+<circle class="nota tom-4" cx="81.1" cy="234.6" r="3.1"/>
+<circle class="nota tom-4" cx="51.0" cy="254.9" r="4.0"/>
+<circle class="nota tom-4" cx="108.6" cy="215.9" r="4.5"/>
+<circle class="nota tom-4" cx="66.0" cy="200.4" r="4.0"/>
+<circle class="nota tom-4" cx="93.9" cy="258.6" r="4.0"/>
+<circle class="nota tom-4" cx="39.8" cy="243.4" r="4.0"/>
+<circle class="nota tom-4" cx="47.0" cy="228.7" r="4.0"/>
+<circle class="nota tom-4" cx="56.7" cy="240.6" r="4.0"/>
+<circle class="nota tom-4" cx="37.2" cy="211.0" r="4.0"/>
+<circle class="nota tom-4" cx="122.4" cy="235.9" r="3.1"/>
+<circle class="nota tom-4" cx="69.6" cy="267.6" r="3.1"/>
+<circle class="nota tom-4" cx="71.0" cy="244.3" r="3.1"/>
+<circle class="nota tom-4" cx="132.0" cy="186.4" r="3.1"/>
+<circle class="nota tom-4" cx="93.4" cy="243.5" r="3.6"/>
+<circle class="nota tom-4" cx="19.4" cy="255.1" r="3.1"/>
+<circle class="nota tom-4" cx="101.5" cy="230.5" r="4.2"/>
+<circle class="nota-solta" cx="167.2" cy="30.9" r="3.1"/>
+<circle class="nota-solta" cx="33.7" cy="39.9" r="2.0"/>
+<circle class="nota-solta" cx="403.9" cy="277.5" r="3.1"/>
+<circle class="nota-solta" cx="27.6" cy="181.9" r="2.0"/>
+<circle class="nota-solta" cx="90.6" cy="29.1" r="3.1"/>
+<circle class="nota-solta" cx="23.7" cy="208.1" r="2.0"/>
+<circle class="nota-solta" cx="12.5" cy="214.8" r="3.1"/>
+<circle class="nota-solta" cx="411.1" cy="91.3" r="3.1"/>
+<circle class="nota-solta" cx="39.5" cy="276.4" r="2.0"/>
+<circle class="nota-solta" cx="423.5" cy="166.9" r="3.1"/>
+</g>
+</svg>
+<!-- /grafo:seis-meses -->
+                <p>seis meses</p>
+              </div>
+            </div>
+          </figure>
+          <ul class="frases-do-crescimento">
+            <li><strong>Corrigiu uma vez, vira regra.</strong> Você diz “não escreva assim”, pede para guardar, e na próxima conversa ela já sabe.</li>
+            <li><strong>Repetiu, vira comando.</strong> A tarefa de toda semana (orçamento, relatório, ata) vira um comando pronto.</li>
+            <li><strong>Decidiu, fica registrado.</strong> Com a data e o porquê. Daqui a seis meses você pergunta e ela mostra.</li>
+            <li><strong>Uma ideia puxa a outra.</strong> Ela liga a nota de hoje com a de três meses atrás e mostra o que você ainda não tinha visto.</li>
+          </ul>
+        </div>
+
+        <div class="da-ideia-ao-trabalho">
+          <h3>Da ideia solta ao trabalho pronto</h3>
+          <ol>
+            <li>Você fala a ideia do seu jeito, bagunçada mesmo</li>
+            <li>Ela pergunta o que falta</li>
+            <li>Monta o plano e o primeiro rascunho</li>
+            <li>Você ajusta e aprova</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. você no comando -->
+    <section class="secao secao-do-comando" id="voce-no-comando" aria-labelledby="titulo-do-comando">
+      <div class="conteudo">
+        <h2 class="titulo-do-comando" id="titulo-do-comando">Você decide. <b>Ele dá conta do resto.</b></h2>
+        <div class="texto-do-comando">
+          <p>O Segundo Cérebro trabalha para você, nunca no seu lugar.</p>
+          <p>Ele tira da frente o trabalho de procurar, lembrar, copiar e organizar. Sobra tempo e cabeça para o que só você faz: pensar, planejar e decidir.</p>
+        </div>
+        <p class="tres-linhas-do-comando"><span>A ideia é sua.</span> <span>A decisão é sua.</span> <span>A assinatura é sua.</span></p>
+        <p class="quem-decide">A IA escreve rápido. Quem decide o que vale é você.</p>
+        <p class="linha-da-equipe"><b>Para quem tem equipe:</b> Ninguém perde o lugar. Cada pessoa passa a dar conta de mais, com menos retrabalho.</p>
+      </div>
+    </section>
+
+    <!-- 9. para empresas -->
+    <section class="secao" id="para-empresas" aria-labelledby="titulo-de-empresas">
+      <div class="conteudo grade-de-empresas">
+        <div class="texto-de-empresas">
+          <h2 class="titulo-de-secao" id="titulo-de-empresas">O conhecimento da empresa <b>para de ir embora.</b></h2>
+          <p class="texto-de-secao">Quando alguém sai, leva junto o que sabia. O cérebro da empresa guarda clientes, processos, decisões e o porquê de cada uma, num lugar que a equipe e a IA consultam.</p>
+          <p class="texto-de-secao">Quem chega começa sabendo o que a empresa já aprendeu.</p>
+        </div>
+        <ul class="respostas-de-veto">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Os arquivos são seus e ficam com você.</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Cada pessoa vê só a parte dela.</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>A IA é paga direto por você, sem intermediário.</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Funciona no Claude e no ChatGPT: trocar de IA não apaga nada.</li>
+        </ul>
+        <div class="acao-de-empresas">
+          <a class="botao botao-vidro abrir-formulario-de-pedido" data-caminho="empresa" href="https://wa.me/5573999369600?text=Oi!%20Vim%20pela%20p%C3%A1gina%20do%20Segundo%20C%C3%A9rebro.">Falar sobre a minha empresa</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. planos -->
+    <section class="secao secao-de-planos" id="planos" aria-labelledby="titulo-dos-planos">
+      <div class="orbe-dos-planos" aria-hidden="true"></div>
+      <div class="palavra-dos-planos" aria-hidden="true">o seu</div>
+      <div class="conteudo">
+        <h2 class="titulo-de-secao" id="titulo-dos-planos">Três jeitos de <b>ter o seu.</b></h2>
+        <div class="fileira-de-planos">
+          <article class="cartao-de-plano vidro">
+            <h3>Faça você mesmo</h3>
+            <p class="preco-do-plano">R$ 197</p>
+            <ul class="lista-do-plano">
+              <li>O manual completo, passo a passo</li>
+              <li>Kit com cofre-modelo, skills e prompts</li>
+              <li>Você monta no seu ritmo</li>
+            </ul>
+            <a class="botao botao-vidro abrir-formulario-de-pedido" data-caminho="manual" href="https://wa.me/5573999369600?text=Oi!%20Vim%20pela%20p%C3%A1gina%20do%20Segundo%20C%C3%A9rebro.">Comprar o manual</a>
+          </article>
+
+          <article class="cartao-de-plano vidro plano-em-destaque">
+            <h3>Feito com você</h3>
+            <p class="preco-do-plano">R$ 397</p>
+            <ul class="lista-do-plano">
+              <li>A gente monta junto, numa chamada de até 2 horas</li>
+              <li>Entrevista sobre a sua rotina</li>
+              <li>Instalação no seu computador</li>
+              <li>Cérebro montado nas suas áreas</li>
+              <li>Manual incluso</li>
+              <li>7 dias de dúvidas pelo WhatsApp</li>
+            </ul>
+            <a class="botao botao-claro abrir-formulario-de-pedido" data-caminho="feito" href="https://wa.me/5573999369600?text=Oi!%20Vim%20pela%20p%C3%A1gina%20do%20Segundo%20C%C3%A9rebro.">Quero o meu</a>
+          </article>
+
+          <article class="cartao-de-plano vidro">
+            <h3>Cérebro da empresa</h3>
+            <p class="preco-do-plano preco-sob-consulta">Sob consulta</p>
+            <ul class="lista-do-plano">
+              <li>Diagnóstico</li>
+              <li>Projeto das áreas e dos acessos</li>
+              <li>Implantação</li>
+              <li>Treinamento da equipe</li>
+              <li>Acompanhamento</li>
+            </ul>
+            <a class="botao botao-vidro abrir-formulario-de-pedido" data-caminho="empresa" href="https://wa.me/5573999369600?text=Oi!%20Vim%20pela%20p%C3%A1gina%20do%20Segundo%20C%C3%A9rebro.">Falar sobre a minha empresa</a>
+          </article>
+        </div>
+        <p class="linha-pequena linha-dos-planos">Nos três, a assinatura da IA (Claude ou ChatGPT) é contratada direto por você.</p>
+      </div>
+    </section>
+
+    <!-- 11. perguntas -->
+    <section class="secao" id="perguntas" aria-labelledby="titulo-das-perguntas">
+      <div class="conteudo grade-das-perguntas">
+        <h2 class="titulo-de-secao" id="titulo-das-perguntas">Perguntas</h2>
+        <div class="lista-de-perguntas">
+          <details>
+            <summary>Preciso saber programar?</summary>
+            <p>Não. Você conversa em português, e o manual mostra cada clique.</p>
+          </details>
+          <details>
+            <summary>Tem mensalidade?</summary>
+            <p>O manual e a montagem são pagos uma vez. A IA é assinada direto por você, no Claude ou no ChatGPT.</p>
+          </details>
+          <details>
+            <summary>Onde ficam os meus arquivos?</summary>
+            <p>No seu computador, em texto simples. A IA lê o que precisa para responder, pela sua assinatura.</p>
+          </details>
+          <details>
+            <summary>E se eu trocar de IA?</summary>
+            <p>Os arquivos continuam os mesmos. Funciona no Claude e no ChatGPT.</p>
+          </details>
+          <details>
+            <summary>Já tenho tudo espalhado em notas, Drive e caderno. Serve?</summary>
+            <p>Serve. O cérebro começa do que você já tem.</p>
+          </details>
+          <details>
+            <summary>Fica pronto no primeiro dia?</summary>
+            <p>No primeiro dia ele já responde. É o uso de cada dia que faz ele conhecer você.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 12 e 13. quem somos e fechamento: o horizonte volta -->
+  <section class="retorno-da-luz" aria-label="Quem somos e contato">
+    <div class="ceu-do-fim" aria-hidden="true"></div>
+    <div class="foto-do-horizonte-final" aria-hidden="true"></div>
+    <div class="sol-que-volta" aria-hidden="true"></div>
+    <div class="linha-do-horizonte-final" aria-hidden="true"></div>
+
+    <div class="conteudo">
+      <div class="quem-somos" id="quem-somos">
+        <h2>Nasco Company</h2>
+        <div>
+          <p>Um laboratório de IA aplicada. Desenhamos assistentes, agentes e segundos cérebros para empresas e profissionais.</p>
+          <p>O Segundo Cérebro é o sistema que usamos todos os dias no nosso próprio trabalho: clientes, orçamentos, prazos e estudos. Foi montado por gente que não é programadora. Por isso funciona para quem também não é.</p>
+        </div>
+      </div>
+      <div class="fechamento" id="comece">
+        <h2>Comece pelo que você <b>mais repete para a IA.</b></h2>
+        <a class="botao botao-claro abrir-formulario-de-pedido" data-caminho="feito" href="https://wa.me/5573999369600?text=Oi!%20Vim%20pela%20p%C3%A1gina%20do%20Segundo%20C%C3%A9rebro.">Quero o meu</a>
+      </div>
+    </div>
+    <footer class="rodape">
+      <div class="conteudo conteudo-do-rodape">
+        <p>contato@nascocompany.com</p>
+        <p>(73) 99936-9600</p>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<dialog class="formulario-de-pedido vidro" id="formulario-de-pedido" aria-labelledby="titulo-do-formulario">
+  <button class="fechar-formulario" type="button" aria-label="Fechar">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+  </button>
+  <form class="campos-do-pedido" novalidate>
+    <h2 id="titulo-do-formulario">Quero o meu</h2>
+    <fieldset class="escolha-do-caminho">
+      <legend>Qual caminho</legend>
+      <label><input type="radio" name="caminho" value="manual"><span>Faça você mesmo · R$ 197</span></label>
+      <label><input type="radio" name="caminho" value="feito" checked><span>Feito com você · R$ 397</span></label>
+      <label><input type="radio" name="caminho" value="empresa"><span>Cérebro da empresa</span></label>
+    </fieldset>
+    <div class="campo">
+      <label for="campo-nome">Nome</label>
+      <input id="campo-nome" name="nome" type="text" autocomplete="name" aria-describedby="erro-nome">
+      <p class="erro-do-campo" id="erro-nome" aria-live="polite"></p>
+    </div>
+    <div class="campo">
+      <label for="campo-telefone">WhatsApp (com DDD)</label>
+      <input id="campo-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(73) 99999-9999" aria-describedby="erro-telefone">
+      <p class="erro-do-campo" id="erro-telefone" aria-live="polite"></p>
+    </div>
+    <div class="campo">
+      <label for="campo-email">E-mail</label>
+      <input id="campo-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" aria-describedby="erro-email">
+      <p class="erro-do-campo" id="erro-email" aria-live="polite"></p>
+    </div>
+    <button class="botao botao-claro enviar-pedido" type="submit">Enviar pedido</button>
+    <p class="linha-pequena">Usamos esses dados só para responder ao seu pedido.</p>
+  </form>
+  <div class="confirmacao-do-pedido" hidden>
+    <h2>Pedido recebido.</h2>
+    <p>Abrimos o WhatsApp com a sua mensagem pronta. Se ele não abriu, toque no botão abaixo.</p>
+    <a class="botao botao-claro link-do-whatsapp" href="https://wa.me/5573999369600" target="_blank" rel="noopener">Abrir o WhatsApp</a>
+  </div>
+</dialog>
+
+<script src="pagina.js"></script>
+</body>
+</html>
