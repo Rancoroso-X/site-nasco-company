@@ -1,6 +1,6 @@
 // Segundo Cérebro by NASCO: menu do celular e formulário de pedido.
 
-const ENDERECO_DA_GRAVACAO = 'https://script.google.com/macros/s/AKfycbytjR27q9jtmfLHECIRRQaqcmpAAkfZlaMkGOJyUjbojGHH4K7prHAGdu_1hJsfO3_S/exec';
+const ENDERECO_DA_GRAVACAO = 'https://script.google.com/macros/s/AKfycbxCbGIABpx8KpddpUFuAv7101S5bAbkrQzX1fuC3bwaEdTnZo9UwF8xVwDWz_IjqsHvVw/exec';
 const NUMERO_DO_WHATSAPP = '5573999369600';
 const TEMPO_MAXIMO_DA_GRAVACAO = 6000;
 
@@ -221,11 +221,15 @@ function mostrarErros(erros) {
 function montarLinkDoWhatsapp(nome, caminho) {
   const nomeDoCaminho = (CAMINHOS[caminho] || CAMINHOS.feito).nome;
   const mensagem = `Oi! Vim pela página do Segundo Cérebro. Meu nome é ${nome} e quero: ${nomeDoCaminho}.`;
-  return `https://wa.me/${NUMERO_DO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+  return window.linkDoWhatsappComOrigem(NUMERO_DO_WHATSAPP, mensagem);
 }
 
 function gravarNaPlanilha(dados, caminho) {
   const corpo = new URLSearchParams({
+    ...window.origemDoLead(),
+    site: 'Segundo Cérebro',
+    interesse: (CAMINHOS[caminho] || CAMINHOS.feito).nome,
+    site_da_empresa: formulario.site_da_empresa.value,
     nome: dados.nome,
     email: dados.email,
     telefone: somenteDigitos(dados.telefone),
