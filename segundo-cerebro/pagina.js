@@ -220,8 +220,8 @@ function mostrarErros(erros) {
 
 function montarLinkDoWhatsapp(nome, caminho) {
   const nomeDoCaminho = (CAMINHOS[caminho] || CAMINHOS.feito).nome;
-  const mensagem = `Oi! Vim pela página do Segundo Cérebro. Meu nome é ${nome} e quero: ${nomeDoCaminho}.`;
-  return window.linkDoWhatsappComOrigem(NUMERO_DO_WHATSAPP, mensagem);
+  const mensagem = `Oi! Vim pela página do Segundo Cérebro. Meu nome é ${nome} e tenho interesse em: ${nomeDoCaminho}. Quero saber mais.`;
+  return `https://wa.me/${NUMERO_DO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 }
 
 function gravarNaPlanilha(dados, caminho) {
