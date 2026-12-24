@@ -10,6 +10,12 @@ const CAMINHOS = {
   empresa: { nome: 'Cérebro da empresa', versao: 'pagina-empresa', titulo: 'Falar sobre a minha empresa' },
 };
 
+/* ===== contagem de acessos (Umami): só o plano, nunca nome, telefone ou e-mail ===== */
+
+function contarAcao(acao, caminho) {
+  window.umami?.track(acao, { plano: (CAMINHOS[caminho] || CAMINHOS.feito).nome });
+}
+
 /* ===== movimento: preferências ===== */
 
 window.__movimentoPronto = true;
@@ -105,6 +111,7 @@ let elementoQueAbriu = null;
 
 function abrirFormularioDePedido(caminho, origem) {
   elementoQueAbriu = origem || null;
+  contarAcao('Abriu o pedido', caminho);
   formulario.hidden = false;
   confirmacao.hidden = true;
   const escolha = formulario.querySelector(`input[name="caminho"][value="${caminho}"]`);
@@ -265,6 +272,7 @@ formulario.addEventListener('submit', async (evento) => {
   botaoEnviar.textContent = 'Enviando...';
 
   await gravarNaPlanilha(dados, caminho);
+  contarAcao('Enviou o pedido', caminho);
 
   if (janelaDoWhatsapp && !janelaDoWhatsapp.closed) {
     janelaDoWhatsapp.opener = null;
